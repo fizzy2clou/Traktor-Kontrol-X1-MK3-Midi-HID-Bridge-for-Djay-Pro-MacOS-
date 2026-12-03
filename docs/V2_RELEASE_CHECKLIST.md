@@ -59,7 +59,7 @@ The candidate is not yet a published release. Preserve the tested signed app unc
 - [x] Combined source candidate built successfully on developer Apple Silicon Mac; all seven stages completed and three selected waveform unit tests passed (five filtered out).
 - [x] Developer's codesign --verify --deep --strict reported valid on disk and designated requirement satisfied for the newly built app.
 - [x] Final candidate ZIP integrity passed; six ARM64 Mach-O executables, no detected personal home paths, original username, private temporary paths or common credential patterns; mapping matches supplied original bytes. Static screening only.
-- [ ] Confirm hardware functionality of this specific newly built candidate (earlier candidate was confirmed functional).
+- [x] Developer confirmed hardware functionality of this specific newly built candidate, including expected operation with X1 MK3 and djay Pro 6. Independent second-Mac testing remains unverified.
 - [ ] Add original MIT and GPL text to binary distribution, verify all third-party notices and asset redistribution rights; publish corresponding source. Final candidate currently includes only upstream System One MIT license.
 
 Final candidate SHA-256: `98b212e1ac0bd24fa0d2b365837137cdc4dad6ac7a153fbb2dae95d833ebd9c0`. No raw private build logs published. No release uploaded.
