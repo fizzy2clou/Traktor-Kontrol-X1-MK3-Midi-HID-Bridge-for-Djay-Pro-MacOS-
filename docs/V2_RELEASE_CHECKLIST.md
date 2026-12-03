@@ -27,3 +27,15 @@ The developer reports the integrated v2.0 app **builds and works on the developm
 - [ ] Repackage without `__MACOSX/` AppleDouble entries.
 - [ ] Validate scheduled mapping actions and MIDI modifier with real hardware.
 - [ ] Confirm full third-party license attributions in compiled package.
+
+### Clean candidate verification — 2026-12-03
+
+- [x] Rebuilt candidate static privacy scan found no previously identified personal build paths; macOS ZIP metadata removed.
+- [x] Developer reports the rebuilt candidate works as expected on their Mac.
+- [ ] Independent second-Mac installation and complete third-party redistribution review remain unverified.
+- [ ] Select an explicit open-source license for original project code. The candidate's existing MIT notice applies to Kyle Awayan's upstream work, not automatically to this project.
+- [ ] Publish complete buildable sources, including the base Cargo project and vendored dependency notices; the rebuild kit alone requires an external local checkout.
+
+Tested candidate SHA-256: `c1a99f620f4261d58b62262f770042d4135f8aee1922aed981ffd0094f4477e9`.
+
+The candidate is not yet a published release. Preserve the tested signed app unchanged when adding external documentation.
