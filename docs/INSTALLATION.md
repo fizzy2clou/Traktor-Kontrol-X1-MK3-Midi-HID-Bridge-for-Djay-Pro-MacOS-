@@ -1,36 +1,31 @@
-# Installation — X1 × djay Bridge
+# Installation and distribution status
 
-## Published download: v1.1
+## Current public release versus tested v2.0
 
-**[Download v1.1 for Apple Silicon macOS](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v1.1/X1_djay_Bridge_v1.1_Distribution.zip)**.
+The [GitHub v1.1 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v1.1) is still the latest published download. **The verified v2.0 integrated build is not yet published here**; do not use the v1.1 ZIP to install v2.0 features.
 
-**Version note:** v1.2 has been tested as the stable version on the developer's Mac, but **the installable v1.2 ZIP is not yet published**. The v1.1 ZIP does not include the dual BPM-screen feature described in the [v1.2 user guide](USER_GUIDE.md).
+The developer has tested an Apple Silicon v2.0 app locally. To create an offline distribution, the separate `X1_v2.0_Portable_Release_Kit` must run `PACKAGE_VERIFIED_APP.command` **on the build Mac with the compiled verified .app present**. That packaging kit by itself does **not** contain the compiled app. Only publish the generated ZIP after completing [release checks](V2_RELEASE_CHECKLIST.md).
 
-## Requirements
+## When the v2.0 compiled release is available
 
-- Apple Silicon Mac
-- Native Instruments Traktor Kontrol X1 MK3, connected via USB
-- djay Pro for macOS
-- macOS Accessibility permission for live deck information
+1. Download the verified v2.0 compiled release ZIP from the project's GitHub Releases page (not yet posted).
+2. Extract it, quit any competing bridge instances, then run `bash INSTALL_APP.command` from its extracted distribution directory.
+3. The installer backs up an existing v2.0 app and installs `~/Applications/X1 djay Bridge v2.0.app`.
+4. Open the app and start the bridge from the white X1 menu.
+5. Enable djay Pro 6 OSC output to `127.0.0.1:10000`. Grant macOS Accessibility permission where required for live deck BPM. Restart after changing permissions.
+6. Import/select the matching djay MIDI mapping. **The updated djay Pro 6 pre-trigger mapping is pending verification and has not yet been uploaded here.**
+7. Choose **Connect Waveforms** before loading tracks. Check audio routing, then load tracks.
 
-## Install the currently published v1.1
+**Safety:** Creating the System One virtual MIDI endpoint may unload djay's loaded decks and change audio routing. Never connect or reconnect during a live set. Do not use the full System One Inspector simultaneously.
 
-1. Download `X1_djay_Bridge_v1.1_Distribution.zip` from the [v1.1 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v1.1).
-2. Extract the archive and open Terminal in the extracted `X1 djay Bridge v1.1` folder.
-3. Run `bash INSTALL.command`.
-4. Find `X1 djay Bridge v1.1.app` in `~/Applications`.
-5. Launch it and use the white X1 menu-bar icon to start the bridge.
-6. In djay Pro, select the included **X1 MK3 Bridge Two Banks** MIDI mapping for the bridge's virtual MIDI ports.
-7. Configure your preferred underglow warning threshold.
+The app is ad-hoc signed and not notarized. Follow macOS's app-specific opening instructions only for files you trust; **do not disable Gatekeeper or SIP globally**.
 
-The distribution includes the MIDI mapping and an installer.
+## Logs and local data
 
-## Installing v1.2 when released
+- Bridge logs: `~/Library/Logs/X1-djay-Bridge/`
+- Waveform cache / zoom: `~/Library/Caches/X1WaveformV14/`
+- OSC UDP input: `127.0.0.1:10000` (one listener)
 
-After a tested v1.2 distribution archive is uploaded, follow its own installation instructions and ensure only one bridge version is running. **Do not assume that the v1.1 ZIP contains the v1.2 BPM features.**
+**Keep logs and cache private.** Diagnostic captures may include track metadata and filesystem paths.
 
-## macOS security and permissions
-
-The community build is not notarized. If macOS blocks the app, use its app-specific approval under **System Settings → Privacy & Security**; do not disable Gatekeeper globally. Allow Accessibility access to the bridge/helper for live track/loop/BPM details. Restart the app after granting permission.
-
-Close Traktor and any other running bridge instance to avoid contention for the controller. Restart djay Pro if its new MIDI mapping does not appear immediately.
+For source rebuild instructions, see [architecture](V2_ARCHITECTURE.md). This repo currently lacks the complete Cargo project and is not yet a standalone source-build checkout.
