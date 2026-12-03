@@ -46,3 +46,10 @@ The candidate is not yet a published release. Preserve the tested signed app unc
 - [ ] Exclude diagnostic logs containing private home paths, obsolete backups and compiled helpers from source distribution.
 - [ ] **License blocker:** vendored encdr 0.9.5 declares GPL-3.0-or-later in Cargo.toml. The directly linked Rust executable must be distributed under compatible GPL terms with complete corresponding source and notices. Preserve original MIT grants and upstream MIT notices; do not represent the combined executable as MIT-only.
 - [ ] Include full GPL license text, upstream copyright and modification notices, and review remaining dependencies and assets. Verify source rebuild correspondence before publishing binaries.
+
+### Combined source candidate
+
+- [x] Assembled base Cargo project and v2.0 rebuild kit into a single source review archive (156 files); generated inventory of 201 Cargo.lock packages.
+- [x] Removed precompiled accessibility helper from source template; candidate script compiles supplied DjayAccessibility.swift and defaults to adjacent Cargo project. Shell syntax and ZIP integrity checked.
+- [ ] Test modified source build on Apple Silicon and verify exact correspondence. The template helper and base archive helper have different hashes; source correspondence for the previously tested binary is not established.
+- [ ] Verify Encdr upstream notices and local modifications, locked dependency license texts, Swift dependencies and asset rights. Source review archive is not release-cleared. No official release uploaded.
