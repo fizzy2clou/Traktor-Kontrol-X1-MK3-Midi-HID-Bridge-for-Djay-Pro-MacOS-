@@ -30,3 +30,12 @@ find "$HOME/Applications/X1 djay Bridge v2.0.app" -type f -perm -111 -print
 Inspect anything suspicious manually. Avoid publishing unredacted scan reports if they reveal paths or identifiers.
 
 The application sends OSC locally. The System One virtual MIDI interface is a local CoreMIDI integration, not an internet-based telemetry service. Network access for build dependency fetches is different from runtime OSC.
+
+
+## Uploaded compiled v2.0 release archive — preliminary binary audit (2026-12-03)
+
+The uploaded `X1_djay_Bridge_v2.0_Apple_Silicon_Release.zip` was inspected (75 ZIP entries, approximately 17.8 MB uncompressed). Scanning archive members for obvious credentials, plaintext emails and private keys did not reveal matches. The embedded source rebuild ZIP was also checked for home-directory strings, emails and common GitHub token prefixes; no matches were found.
+
+**Privacy issue detected:** the compiled `runtime/x1mk3-djay-bridge` and `runtime/waveform/SystemOneHeadless` executables embed **absolute paths under the build user's `/Users/...` home directory** and local temporary build folders. Some occur in Rust dependency paths; others occur in Swift compilation debug/build information. **Do not upload that binary release as-is if the build username is private.** Use reproducible builds with debug-prefix path remapping and suitable stripping, then inspect the rebuilt binaries again; verify functionality after stripping. Avoid crude binary string replacement in signed binaries.
+
+The ZIP also contains `__MACOSX/` and AppleDouble `._` metadata files; create a clean distribution ZIP without them. No source-data ZIP members should contain logs or private captured MIDI/SysEx traffic. Review app signatures and bundled third-party attribution separately; this preliminary scan does **not** certify the binaries as free of secrets.

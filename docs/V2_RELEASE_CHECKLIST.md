@@ -17,3 +17,13 @@ The developer reports the integrated v2.0 app **builds and works on the developm
 - [ ] After release asset exists, update README's v2.0 download link and publication status.
 
 **Runtime safety warning:** System One Connect may unload both djay decks or change audio routing. Connect only before loading tracks, not during a performance.
+
+
+### Results from user-supplied v2.0 artifacts (2026-12-03)
+
+- [x] Received and parsed djay Pro 6.0 mapping; documented 90 entries, both decks, note/CC ranges, software modifier and scheduled play/loop/hotcue/Neural Mix actions.
+- [x] Preliminary scan of supplied mapping and release ZIP for common credentials, text emails and filenames.
+- [ ] **Privacy blocker:** remove/remap local `/Users/...` build paths embedded in the Rust and Swift binaries; repeat scan on rebuilt release.
+- [ ] Repackage without `__MACOSX/` AppleDouble entries.
+- [ ] Validate scheduled mapping actions and MIDI modifier with real hardware.
+- [ ] Confirm full third-party license attributions in compiled package.
