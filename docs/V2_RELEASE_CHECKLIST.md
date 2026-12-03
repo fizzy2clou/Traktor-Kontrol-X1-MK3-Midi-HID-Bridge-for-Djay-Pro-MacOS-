@@ -7,7 +7,7 @@ The developer reports the integrated v2.0 app **builds and works on the developm
 - [x] Developer confirmed end-to-end application behavior.
 - [ ] Generate compiled release ZIP from **verified v2.0 app**, not from a source-only ZIP.
 - [ ] Audit **that exact generated ZIP** for personal information, logs, binary strings, signing metadata and unwanted caches.
-- [ ] Choose and publish project's original source code license.
+- [x] Owner approved MIT for original code; root LICENSE added to draft branch (pending merge).
 - [ ] Include third-party copyright/MIT notices (Kyle Awayan, 2026) and check `vendor/encdr`/all other dependencies.
 - [ ] Receive and inspect final djay Pro 6 `.djayMidiMapping` with pre-trigger actions.
 - [ ] Verify mapping installation, both decks, both banks, Sync on/off, play, hotcues, loops, Neural Mix acapella/instrumental, pre-trigger configuration and lighting.
@@ -33,7 +33,7 @@ The developer reports the integrated v2.0 app **builds and works on the developm
 - [x] Rebuilt candidate static privacy scan found no previously identified personal build paths; macOS ZIP metadata removed.
 - [x] Developer reports the rebuilt candidate works as expected on their Mac.
 - [ ] Independent second-Mac installation and complete third-party redistribution review remain unverified.
-- [ ] Select an explicit open-source license for original project code. The candidate's existing MIT notice applies to Kyle Awayan's upstream work, not automatically to this project.
+- [x] Owner approved MIT with copyright (c) 2026 fizzy2clou; root LICENSE staged on draft branch. Kyle Awayan's upstream MIT notice must remain separate.
 - [ ] Publish complete buildable sources, including the base Cargo project and vendored dependency notices; the rebuild kit alone requires an external local checkout.
 
 Tested candidate SHA-256: `c1a99f620f4261d58b62262f770042d4135f8aee1922aed981ffd0094f4477e9`.
