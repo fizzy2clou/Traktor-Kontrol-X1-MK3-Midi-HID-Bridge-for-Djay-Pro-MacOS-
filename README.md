@@ -2,7 +2,7 @@
 
 A community-built macOS HID-to-MIDI bridge connecting the **Native Instruments Traktor Kontrol X1 MK3** with **Algoriddim djay Pro**.
 
-> Independent project; not affiliated with or endorsed by Native Instruments, Algoriddim, or Rane.
+> An independent, unofficial, non-commercial hobby project developed primarily for personal use and shared freely with the community. Not affiliated with, endorsed by, or supported by Native Instruments, Algoriddim, or Rane. All trademarks belong to their respective owners. Provided as-is, without warranty or guaranteed support.
 
 ## Release status (December 2026)
 
@@ -42,6 +42,6 @@ The verified local v2.0 app is **ad-hoc signed, not Apple Developer ID notarized
 
 ## Source and licensing
 
-The current public repository contains documentation, not the complete v2.0 buildable Rust project. The developer's local source rebuild kit also depends on a separate Cargo checkout with `vendor/encdr`. **Do not label this repository as complete source until those dependencies and permissions are resolved.**
+The current public repository contains documentation, not the complete v2.0 buildable source. A combined source package including the base Cargo project and vendored Encdr has been assembled and successfully rebuilt on the development Mac. The resulting application was functionally tested, signature-verified and screened for personal build paths. Public distribution remains pending completion of third-party notices and source release packaging.
 
-The headless receiver derives from [Kyle Awayan's djay-pro-bridge](https://github.com/kyleawayan/djay-pro-bridge/tree/poc/system-one-telemetry) (MIT license, copyright © 2026 Kyle Awayan). Preserve its copyright and MIT license notice in distributed copies. This repository **does not yet declare a license for the original X1 bridge code**; a project license must be deliberately chosen before inviting reuse.
+The headless receiver derives from [Kyle Awayan's djay-pro-bridge](https://github.com/kyleawayan/djay-pro-bridge/tree/poc/system-one-telemetry) (MIT license, copyright © 2026 Kyle Awayan). Preserve its copyright and MIT license notice in distributed copies. Original contributions owned by fizzy2clou are licensed under [MIT](LICENSE). The combined Rust bridge is distributed under GPL-3.0-or-later due to Encdr; third-party components retain their own terms. See [licensing details](docs/LICENSING.md). The project owner confirmed the application icons were created for this project using ChatGPT; this is not an independent trademark clearance.
