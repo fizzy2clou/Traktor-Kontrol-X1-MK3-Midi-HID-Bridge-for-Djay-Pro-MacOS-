@@ -53,3 +53,13 @@ The candidate is not yet a published release. Preserve the tested signed app unc
 - [x] Removed precompiled accessibility helper from source template; candidate script compiles supplied DjayAccessibility.swift and defaults to adjacent Cargo project. Shell syntax and ZIP integrity checked.
 - [ ] Test modified source build on Apple Silicon and verify exact correspondence. The template helper and base archive helper have different hashes; source correspondence for the previously tested binary is not established.
 - [ ] Verify Encdr upstream notices and local modifications, locked dependency license texts, Swift dependencies and asset rights. Source review archive is not release-cleared. No official release uploaded.
+
+### Final combined-source build and binary audit (2026-12-03)
+
+- [x] Combined source candidate built successfully on developer Apple Silicon Mac; all seven stages completed and three selected waveform unit tests passed (five filtered out).
+- [x] Developer's codesign --verify --deep --strict reported valid on disk and designated requirement satisfied for the newly built app.
+- [x] Final candidate ZIP integrity passed; six ARM64 Mach-O executables, no detected personal home paths, original username, private temporary paths or common credential patterns; mapping matches supplied original bytes. Static screening only.
+- [ ] Confirm hardware functionality of this specific newly built candidate (earlier candidate was confirmed functional).
+- [ ] Add original MIT and GPL text to binary distribution, verify all third-party notices and asset redistribution rights; publish corresponding source. Final candidate currently includes only upstream System One MIT license.
+
+Final candidate SHA-256: `98b212e1ac0bd24fa0d2b365837137cdc4dad6ac7a153fbb2dae95d833ebd9c0`. No raw private build logs published. No release uploaded.
