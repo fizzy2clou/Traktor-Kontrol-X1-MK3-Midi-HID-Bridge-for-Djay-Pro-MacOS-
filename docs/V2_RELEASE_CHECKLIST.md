@@ -39,3 +39,10 @@ The developer reports the integrated v2.0 app **builds and works on the developm
 Tested candidate SHA-256: `c1a99f620f4261d58b62262f770042d4135f8aee1922aed981ffd0094f4477e9`.
 
 The candidate is not yet a published release. Preserve the tested signed app unchanged when adding external documentation.
+
+### Source archive review
+
+- [x] Received original Cargo project, lockfile and vendored encdr 0.9.5.
+- [ ] Exclude diagnostic logs containing private home paths, obsolete backups and compiled helpers from source distribution.
+- [ ] **License blocker:** vendored encdr 0.9.5 declares GPL-3.0-or-later in Cargo.toml. The directly linked Rust executable must be distributed under compatible GPL terms with complete corresponding source and notices. Preserve original MIT grants and upstream MIT notices; do not represent the combined executable as MIT-only.
+- [ ] Include full GPL license text, upstream copyright and modification notices, and review remaining dependencies and assets. Verify source rebuild correspondence before publishing binaries.
