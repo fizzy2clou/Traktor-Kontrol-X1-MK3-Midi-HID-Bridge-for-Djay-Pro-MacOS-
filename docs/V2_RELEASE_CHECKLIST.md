@@ -63,3 +63,14 @@ The candidate is not yet a published release. Preserve the tested signed app unc
 - [ ] Add original MIT and GPL text to binary distribution, verify all third-party notices and asset redistribution rights; publish corresponding source. Final candidate currently includes only upstream System One MIT license.
 
 Final candidate SHA-256: `98b212e1ac0bd24fa0d2b365837137cdc4dad6ac7a153fbb2dae95d833ebd9c0`. No raw private build logs published. No release uploaded.
+
+### Distribution review packages
+
+- [x] Prepared separate binary and source review ZIPs with original MIT, GPL-3.0 and System One MIT license texts outside the signed app; original archive member bytes unchanged and ZIP integrity verified.
+- [ ] Upstream Encdr notices/modifications, locked Rust and Swift dependency notices, and graphical asset redistribution rights remain unverified. Upstream web retrieval failed during this review. Do not publish as a cleared release yet.
+
+Binary review ZIP SHA-256: `f31a42a9f1a1f6305aeda5cf29b05e3608fc0c83c171337378fe3e344334192d`.
+
+Source review ZIP SHA-256: `93b14e5b75fd5a47506af12313776085d597be32a5dc9b56d3ac263dfbbff762`.
+
+Neither ZIP has been uploaded to GitHub. The signed app is unchanged.
