@@ -1,5 +1,7 @@
 # Publishing safety: privacy, supply chain, and licensing
 
+**Publication update (December 4, 2026):** [v2.0 was published](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0) with binary and source ZIP attachments. The pre-release instructions below are historical audit guidance and are **not** confirmation that these exact published ZIPs have been independently reaudited in this documentation update.
+
 **Status:** preliminary review, not a clearance certificate. The v2.0 portable kit and its embedded source archive were scanned for common secret and private path patterns. No obvious embedded user-home paths, personal usernames, passwords or API tokens were found in the reviewed **text** files. This does **not** cover the Mac-generated compiled release ZIP, compiled binary strings, executable metadata, signing identity, extended attributes, or future MIDI mapping.
 
 ## Before making a release public
@@ -10,7 +12,7 @@
 4. Never include `~/Library/Logs/X1-djay-Bridge/`, `~/Library/Caches/X1WaveformV14/`, saved AX tree dumps, OSC packet logs, System One traffic (`traffic.ndjson`), protobuf capture files, waveform recordings, local DJ playlists or track metadata.
 5. Keep temporary build folders, Cargo `target/`, Swift `.build/`, vendored caches, `.DS_Store`, `__MACOSX/`, backup copies, `.env`, API keys and local app configurations out of the Git repository.
 6. Validate the installer and permission flow on a **second Mac**. App is ad-hoc signed, not notarized; make that clear in the release notes.
-7. Choose an explicit license for the project's **original** code, with the copyright holder's approval. Existing GitHub repo has no root license; do not presume MIT applies to original X1 source.
+7. Choose an explicit license for the project's **original** code, with the copyright holder's approval. The repository now contains a root [MIT license](../LICENSE) for original contributions. The combined Rust bridge also has GPL-related obligations from Encdr; see [licensing](LICENSING.md).
 8. Preserve full upstream notices for third-party code. The System One decoder builds on [Kyle Awayan's djay-pro-bridge](https://github.com/kyleawayan/djay-pro-bridge), **MIT License, copyright © 2026 Kyle Awayan**. Include the MIT copyright and permission notice in any redistributed source/binary package containing a substantial portion.
 9. Review `vendor/encdr` and all other bundled dependencies for provenance and redistribution terms. Avoid publishing proprietary ROMs, device firmware, private app assets or reverse-engineered protected code.
 10. Review the djay Pro 6 MIDI mapping before publishing: it may contain local metadata or names. Test the pre-trigger behavior and mapping installation separately.
