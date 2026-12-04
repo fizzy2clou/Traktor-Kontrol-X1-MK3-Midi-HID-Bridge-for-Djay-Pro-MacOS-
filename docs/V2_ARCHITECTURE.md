@@ -22,6 +22,9 @@ Rust x1mk3-djay-bridge ─> X1 MK3 HID, MIDI ports, LEDs and OLED rendering
 
 ## Editing source
 
+**Availability correction (December 4, 2026):** A [v2.0 source ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Source_With_Notices_REVIEW.zip) is published as a release attachment, separately from the Git `main` tree. Its contents have not yet been independently inventoried here, so verify the complete Rust/Swift tree, dependencies and clean rebuild before integrating the [2-/4-deck prototype](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/pull/3). Do not confuse “not checked into `main`” with “not downloadable.”
+
+
 The verified local rebuild kit is `X1_v2.0_Integrated_Headless_Kit`, specifically its **packaging-fixed** version, embedded as `SOURCE/X1_v2.0_Rebuild_Source.zip` in the separate portable release kit. It uses the original Rust project at `~/Downloads/x1mk3-djay-bridge` by default, including `Cargo.toml` and `vendor/encdr`. `X1_SOURCE_PROJECT` can point to another checkout.
 
 | Feature | Rebuild kit file(s) |
