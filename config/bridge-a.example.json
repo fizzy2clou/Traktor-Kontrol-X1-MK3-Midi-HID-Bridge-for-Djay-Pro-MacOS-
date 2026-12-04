@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "instance_id": "bridge-a",
+  "display_name": "X1 Bridge A",
+  "deck_pair": [
+    1,
+    2
+  ],
+  "midi_endpoint": "X1 MK3 Bridge",
+  "controller": {
+    "selection": "explicit",
+    "device_id": null
+  },
+  "telemetry": {
+    "mode": "shared",
+    "socket_name": "x1-djay-telemetry"
+  },
+  "waveform": {
+    "mode": "shared_readonly"
+  },
+  "modifier": {
+    "scheduled_note": 36
+  }
+}
