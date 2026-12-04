@@ -14,6 +14,14 @@ A community-built macOS HID-to-MIDI bridge connecting the **Native Instruments T
 
 **v2.0 is now public:** [v2.0 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0) includes a [binary ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Binary_With_Notices_REVIEW.zip) and a separate [source ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Source_With_Notices_REVIEW.zip). Publication does not establish an independent clean rebuild or second-Mac test. Do not download v1.1 expecting v2.0 features.
 
+## v2.1 RC2 community source candidate (December 4, 2026)
+
+The project owner has verified **v2.1 RC2 with one physical X1 MK3** on Apple Silicon macOS, including 2-deck and 4-deck (1/2 or 3/4) modes, unified Keep/Swap assignment, MIDI/LED/OLED feedback, direct AX loop-size startup and time/progress. The new four-deck runtime **supports up to two X1 MK3 controllers**, but the simultaneous two-controller configuration **has not been hardware-tested**. Volunteers can help debug it.
+
+[Read the v2.1 RC2 community release notes and testing instructions](docs/V21_RC2_COMMUNITY_RELEASE.md).
+
+**Download status:** The v2.1 RC2 source ZIP has been prepared, but it **has not yet been uploaded as a GitHub Release asset**. Do not confuse draft [PR #3](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/pull/3) with a complete downloadable v2.1 release. The public v2.0 release remains available below.
+
 ## v2.0 features verified on the development setup
 
 - One menu-bar application managing the Rust HID/MIDI bridge, OSC helper, live Accessibility BPM reader, and a **headless** System One waveform receiver (no full inspector window).
