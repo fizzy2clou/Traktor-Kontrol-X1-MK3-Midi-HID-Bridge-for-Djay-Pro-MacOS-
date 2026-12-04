@@ -2,7 +2,7 @@
 
 This guide is derived from the supplied `X1 MK3 Bridge Two Banks(1).djayMidiMapping` export. It is an **XML Apple property list** with `editor = djay Pro-6.0`, `endpointName = X1 MK3 Bridge`, **90 mapping entries**, and MIDI channel field `0` throughout. The mapping was reviewed for obvious personal metadata; no user name, email, account identifier or music-library path was found.
 
-**Status:** Mapping inspected and documented; the actual mapping is **not yet committed or included in the public release**. Hardware/button assignments and all scheduled actions should receive a final on-device test before public release. The mapping's MIDI message numbers below are exact; physical button labels must be cross-checked against the X1 bridge.
+**Status correction (December 4, 2026):** The mapping is documented but not stored as a standalone file in `main`. The [published v2.0 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0) describes an included mapping. Its exact filename/contents in the release ZIP have not been independently rechecked for this documentation update. Do not assume the mapping is absent from the published release. Hardware/button assignments and all scheduled actions should receive a final on-device test before public release. The mapping's MIDI message numbers below are exact; physical button labels must be cross-checked against the X1 bridge.
 
 ## Key idea: normal actions and pre-triggering
 
@@ -81,4 +81,4 @@ References: [djay MIDI mapping](https://help.algoriddim.com/user-manual/djay-pro
 
 ## Publication status
 
-The exported mapping has been inspected, but it has **not been added to the repository** in this documentation update. Before attaching it to the public v2.0 release, confirm there are no surprising behaviors in djay Pro 6 and ship a matching installation guide.
+The guide is tracked in Git. The v2.0 release notes indicate the mapping is included in the binary distribution, but the release archive must be inspected to confirm its precise contents and correspondence to the documented export. Physical hardware validation remains recommended.

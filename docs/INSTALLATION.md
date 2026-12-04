@@ -1,31 +1,39 @@
-# Installation and distribution status
+# Installation and source downloads — v2.0
 
-## Current public release versus tested v2.0
+## Published release (December 3, 2026)
 
-The [GitHub v1.1 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v1.1) is still the latest published download. **The verified v2.0 integrated build is not yet published here**; do not use the v1.1 ZIP to install v2.0 features.
+The [v2.0 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0) is publicly available. Two files are attached:
 
-The developer has tested an Apple Silicon v2.0 app locally. To create an offline distribution, the separate `X1_v2.0_Portable_Release_Kit` must run `PACKAGE_VERIFIED_APP.command` **on the build Mac with the compiled verified .app present**. That packaging kit by itself does **not** contain the compiled app. Only publish the generated ZIP after completing [release checks](V2_RELEASE_CHECKLIST.md).
+| Release asset | What it is for |
+| --- | --- |
+| [X1_v2.0_Binary_With_Notices_REVIEW.zip](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Binary_With_Notices_REVIEW.zip) | Compiled v2.0 application for installation |
+| [X1_v2.0_Source_With_Notices_REVIEW.zip](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Source_With_Notices_REVIEW.zip) | Source review archive; starting point for developer inspection and rebuild |
 
-## When the v2.0 compiled release is available
+The **REVIEW** filenames and unresolved checks are retained. Publishing an archive does not mean it has been independently rebuilt on a fresh Mac or fully cleared for dependency-license distribution.
 
-1. Download the verified v2.0 compiled release ZIP from the project's GitHub Releases page (not yet posted).
-2. Extract it, quit any competing bridge instances, then run `bash INSTALL_APP.command` from its extracted distribution directory.
-3. The installer backs up an existing v2.0 app and installs `~/Applications/X1 djay Bridge v2.0.app`.
-4. Open the app and start the bridge from the white X1 menu.
-5. Enable djay Pro 6 OSC output to `127.0.0.1:10000`. Grant macOS Accessibility permission where required for live deck BPM. Restart after changing permissions.
-6. Import/select the matching djay MIDI mapping. **The updated djay Pro 6 pre-trigger mapping is pending verification and has not yet been uploaded here.**
-7. Choose **Connect Waveforms** before loading tracks. Check audio routing, then load tracks.
+**Important distinction:** The repository's `main` Git tree currently contains documentation and licensing, not the full Rust/Swift v2.0 source tree. The source ZIP is available **separately under GitHub Releases**. That is why browsing `main` can make source code appear missing even though a downloadable source attachment exists.
 
-**Safety:** Creating the System One virtual MIDI endpoint may unload djay's loaded decks and change audio routing. Never connect or reconnect during a live set. Do not use the full System One Inspector simultaneously.
+## Install the published binary
 
-The app is ad-hoc signed and not notarized. Follow macOS's app-specific opening instructions only for files you trust; **do not disable Gatekeeper or SIP globally**.
+1. Download the **binary ZIP** from the v2.0 release, not the source ZIP or the older v1.1 prerelease.
+2. Extract it and inspect the included installation instructions. The release notes describe moving the app to Applications and importing the included djay MIDI mapping. **Exact archive member names and the presence of installer scripts have not been reverified in this documentation edit**, so follow the instructions in the downloaded ZIP rather than assuming an `INSTALL_APP.command` path exists.
+3. Quit any other X1 bridge that owns the controller.
+4. Configure djay Pro 6 OSC output to `127.0.0.1:10000` and grant macOS Accessibility permission for BPM. Restart relevant processes after permission changes.
+5. Import the matching MIDI mapping from the package, if present, and select the bridge's MIDI endpoint in djay.
+6. If using System One waveforms, **Connect Waveforms before loading tracks**, verify audio routing, then load tracks. Do not reconnect during a performance.
+
+**System One warning:** Creating the virtual endpoint can unload tracks and change audio routing. Do not run the full System One Inspector simultaneously. This app is ad-hoc signed and not Apple notarized; do not disable Gatekeeper or SIP globally.
+
+## Development and rebuilding
+
+Use the [published v2.0 source ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Source_With_Notices_REVIEW.zip) as the next archive to **inspect** for the complete Rust/Swift source, Cargo project, build scripts, dependencies and notices. The existence of this ZIP is verified; this documentation update does **not** independently confirm every file inside it or prove a reproducible clean build.
+
+The experimental startup-selected 2-/4-deck bridge lives in [draft PR #3](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/pull/3). It is **not** included in the published v2.0 binary. See [architecture](V2_ARCHITECTURE.md) and [release checklist](V2_RELEASE_CHECKLIST.md).
 
 ## Logs and local data
 
 - Bridge logs: `~/Library/Logs/X1-djay-Bridge/`
 - Waveform cache / zoom: `~/Library/Caches/X1WaveformV14/`
-- OSC UDP input: `127.0.0.1:10000` (one listener)
+- OSC UDP input: `127.0.0.1:10000` (only one listener)
 
-**Keep logs and cache private.** Diagnostic captures may include track metadata and filesystem paths.
-
-For source rebuild instructions, see [architecture](V2_ARCHITECTURE.md). This repo currently lacks the complete Cargo project and is not yet a standalone source-build checkout.
+Keep logs, caches, personal paths and captured telemetry private.
