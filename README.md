@@ -8,11 +8,11 @@ A community-built macOS HID-to-MIDI bridge connecting the **Native Instruments T
 
 | Version | Status |
 | --- | --- |
-| **v2.0 integrated** | **Verified on the development Apple Silicon Mac** with the X1 MK3; **public v2.0 download not yet published** |
+| **v2.0 integrated** | **Verified on the development Apple Silicon Mac** with the X1 MK3; **public v2.0 release published December 3, 2026** |
 | v1.2 | Historical tested build |
-| [v1.1](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v1.1) | Latest **currently published** release |
+| [v1.1](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v1.1) | Older published prerelease |
 
-**Do not download v1.1 expecting v2.0 features.** The project is preparing v2.0 for public distribution, including privacy, licensing, and installer checks.
+**v2.0 is now public:** [v2.0 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0) includes a [binary ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Binary_With_Notices_REVIEW.zip) and a separate [source ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Source_With_Notices_REVIEW.zip). Publication does not establish an independent clean rebuild or second-Mac test. Do not download v1.1 expecting v2.0 features.
 
 ## v2.0 features verified on the development setup
 
@@ -29,7 +29,7 @@ A community-built macOS HID-to-MIDI bridge connecting the **Native Instruments T
 
 Apple Silicon macOS, an X1 MK3, djay Pro 6 for macOS, configured OSC output to `127.0.0.1:10000`, and macOS Accessibility permission for the live BPM helper. Other Macs and djay versions are not yet verified.
 
-The verified local v2.0 app is **ad-hoc signed, not Apple Developer ID notarized**. A compiled public v2.0 download will be linked here only after distribution checks and licensing/notice review.
+The verified local v2.0 app is **ad-hoc signed, not Apple Developer ID notarized**. The v2.0 binary was published and remains **ad-hoc signed, not Apple Developer ID notarized**. Independent installation and redistribution checks are documented in the release checklist.
 
 ## Setup and development
 
@@ -42,6 +42,6 @@ The verified local v2.0 app is **ad-hoc signed, not Apple Developer ID notarized
 
 ## Source and licensing
 
-The current public repository contains documentation, not the complete v2.0 buildable source. A combined source package including the base Cargo project and vendored Encdr has been assembled and successfully rebuilt on the development Mac. The resulting application was functionally tested, signature-verified and screened for personal build paths. Public distribution remains pending completion of third-party notices and source release packaging.
+**Source location:** The Git `main` tree contains documentation rather than the complete Rust/Swift project. The [published v2.0 Release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0) separately hosts [X1_v2.0_Source_With_Notices_REVIEW.zip](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Source_With_Notices_REVIEW.zip). The archive exists and should be the first source inspected for future development; its internal completeness and reproducibility have **not** been independently verified in this documentation update. The new configurable 2-/4-deck work is a prototype in [draft PR #3](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/pull/3), not part of the published v2.0 app.
 
 The headless receiver derives from [Kyle Awayan's djay-pro-bridge](https://github.com/kyleawayan/djay-pro-bridge/tree/poc/system-one-telemetry) (MIT license, copyright © 2026 Kyle Awayan). Preserve its copyright and MIT license notice in distributed copies. Original contributions owned by fizzy2clou are licensed under [MIT](LICENSE). The combined Rust bridge is distributed under GPL-3.0-or-later due to Encdr; third-party components retain their own terms. See [licensing details](docs/LICENSING.md). The project owner confirmed the application icons were created for this project using ChatGPT; this is not an independent trademark clearance.
