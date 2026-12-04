@@ -1,65 +1,80 @@
-# djay layout-aware X1 mode — implementation specification
+# Startup-selected X1 operating mode and Accessibility policy
 
-## Decision (2026-12-04)
+**Decision, 2026-12-04:** A new configurable X1 bridge asks the user on **every startup** to choose **2-deck** or **4-deck** mode. This choice — **not automatic detection of djay's current layout** — is the source of truth for controller assignment, macOS Accessibility (AX) readers, MIDI mapping and waveform behavior. This decision supersedes the earlier automatic-layout plan.
 
-Use automatic djay Pro 6 **layout detection** (2-deck versus 4-deck) based on the verified approach in [fizzy2clou/ddj-bridge DDJBridge.swift](https://github.com/fizzy2clou/ddj-bridge/blob/main/DDJBridge.swift), specifically `DjayBPMReader.detectLayout()`, rather than requiring the user to switch modes manually.
+This specification applies to the future configurable application. The working v2.0 binary is not changed by this documentation.
 
-**In 4-deck layout, System One waveform emulation and waveform rendering are disabled by policy, including for Decks 1/2.** This is a deliberate product decision after tests did not observe Decks 3/4 waveform packets. The waveform decoding source does not establish a general 4-deck capability.
+## Startup must be gated
 
-Keep configuration separate from observation:
-- `layout`: inferred from the current djay user interface; values `2`, `4`, `unknown`.
-- `controllerAssignments`: persistent user choice (e.g. Controller A -> 1/2, Controller B -> 3/4), never inferred solely from layout.
-- `waveformsEnabled`: derived from layout and explicit user connectivity state. Never silently connect the virtual System One endpoint when switching back to two decks.
+Before starting *any* X1 HID connection, per-deck worker, MIDI endpoint, OSC helper or System One receiver, show a startup dialog with two unselected options:
 
-## Reusable algorithm from ddj-bridge
+- **2 Decks:** one X1 controls djay Decks 1 and 2; manual System One waveform connection remains available.
+- **4 Decks:** Controller A controls Decks 1 and 2; optional Controller B controls Decks 3 and 4; System One waveforms are completely disabled. For testing with one X1, allow choosing which of the two deck pairs it controls.
 
-In `DDJBridge.swift`, the exact method at lines approximately 984–1006:
-1. Require macOS Accessibility trust: `AXIsProcessTrusted()`.
-2. Find a running app with a bundle identifier containing `algoriddim` and a localized name containing `djay`.
-3. Read its `kAXMenuBarAttribute`, enumerate immediate `kAXChildrenAttribute`, and read each child's `kAXTitleAttribute`.
-4. Return `4` if a menu title equals `Deck 4`; otherwise `2` if a menu title equals `Deck 2`; otherwise `0`.
-5. Run the scan on a background queue once per second. Track an `activeLayout` and avoid overlapping scans. Do not change active mode for an inconclusive `0` result.
-6. On a confirmed change, wait for active AX readers to be idle, then reset cached AX element references; DDJ bridge uses `pendingLayout` to serialize that transition.
+Actions: **Start** (only enabled after choosing) and **Quit**. Cancel/close exits without launching helpers. Do not auto-resume a saved mode. The last choice may be shown as informational text, but is not silently applied.
 
-The exact English menu titles are locale-sensitive: test localized djay menus. The code is public in the related project, but should be adapted into a standalone X1 detector rather than copied with its DDJ-specific BPM state.
+## Source of truth
 
-## Mode transitions and waveform safety
+`selectedMode` is an explicit enum `two` or `four` established once during the startup gate. It is immutable until the user quits and restarts the new bridge.
 
-| Detection | X1 policy | System One |
-| --- | --- | --- |
-| 2 | Operate one controller on user-selected deck pair (normally 1/2); 3/4 assignment may be unavailable depending on mapping | Allow **explicit** user Connect Waveforms before tracks are loaded; preserve prior manual disconnect state |
-| 4 | Assign A to 1/2, B to 3/4 if selected/connected; single X1 may choose either pair for testing | Do not create/connect an emulated receiver, do not request new waveforms; blank waveform regions and show deck BPM/status |
-| unknown | Preserve last safely confirmed layout, show diagnostic status; on a cold start fail into **waveform-off** state | Never autoconnect |
-| 4 -> 2 | Safely release Deck 3/4-specific AX state and update menu indicators | **Stay disconnected** until user explicitly connects before loading tracks |
-| 2 -> 4 | Prepare to enter four-deck mode without interrupting a live set | **Do not automatically disconnect an active System One device during playback**: connecting/disconnecting can change routing or unload decks. Prompt for a deliberate, safe transition instead; immediately suppress waveform rendering while pending |
+- **No layout polling and no automatic mode transition.** Remove the proposed `checkLayout()`, `activeLayout`, and `pendingLayout` coordination that existed only to switch between layout modes.
+- **AX readers still need mode-specific selectors.** Take the deck count and deck identity as explicit arguments to deck-specific AX readers, then discover and cache the appropriate Accessibility nodes for that chosen layout.
+- **No assumption that two-deck AX element paths work in four-deck UI.** Adapt element matching and traversal based on the chosen mode; use existing `ddj-bridge` selectors/readers as reference where appropriate.
+- Each controller keeps independent per-deck BPM, time, play, sync and other feedback state. A missing AX element is **unavailable**, never borrowed from another deck or stale cached content.
+- The app can show a **non-blocking warning** when AX elements aren't found for the selected mode, but must **not silently switch modes**. Missing or contradictory AX nodes are not themselves definitive evidence of the djay layout.
+- On djay relaunch, loss of AX permissions or AX tree changes, refresh the selected-mode readers and display diagnostics; keep the startup choice.
 
-Important safety nuance: a strict unconditional disconnect on detecting four-deck mode could disrupt djay. We therefore disable waveform display at once, but transition the underlying virtual MIDI endpoint only via an explicit safe user action when active. No automatic reconnect, no 'silent force' of device teardown.
+## Waveform safety invariant
 
-## Proposed X1 state machine
+**4-deck mode: zero System One connection paths.**
+
+- Never start the System One helper or instantiate the emulated MIDI endpoint.
+- Hide/disable both **Connect Waveforms** and **Disconnect Waveforms** menu commands, along with waveform zoom menu actions.
+- Do not display waveform samples on either controller's center OLED. Show deck number, BPM and other safe status information instead.
+- Prevent helper launch at the supervisor and lower-level worker gates; a greyed-out menu is insufficient.
+- No automatic connection or disconnection is triggered by djay's layout; mode changes require a full app restart.
+- A previous 2-deck session's cache, defaults, helper auto-start setting or stale process must not reconnect System One. Perform an owned-process preflight; never kill unrelated processes or tear down a connection mid-set without explicit user choice.
+
+**2-deck mode:**
+- Retain manual **Connect Waveforms** and **Disconnect Waveforms** UI.
+- Never connect automatically at launch. Connecting can unload djay decks and change audio routing; the user must connect **before loading tracks**.
+- Keep existing waveform renderer and zoom only for the explicitly connected 2-deck session.
+
+## MIDI routing and hardware
+
+A single menu-bar app owns up to two controller sessions:
+- `two`: controller A -> Decks 1/2.
+- `four`: controller A -> Decks 1/2, controller B -> Decks 3/4; one-X1 test mode allows user to choose A or B, not both simultaneously.
+- Each X1 must be selected by a stable physical HID identity where available, not VID/PID alone. No two workers can claim the same device.
+- Use distinct CoreMIDI virtual endpoints and correct, separately verified djay Pro 6 deck mappings, including scheduled actions.
+- Keep OSC collection shared and deck-indexed; do not bind UDP 10000 twice.
+
+## Startup flow
 
 ```text
-layout: unknown | two | four
-waveform: disconnected | connected_two_deck | requires_safe_disconnect
-controller A: selected HID identity + assigned deck pair
-controller B: selected HID identity + assigned deck pair (optional)
+new app launched
+    -> startup dialog (no helpers running)
+    -> user explicitly chooses two or four
+    -> config/AX reader selection + controller selection
+    -> validate assignments, mapping and owned resource state
+    -> start chosen workers
+       two: 2-deck AX + optional manual System One connect
+       four: 4-deck AX + no System One creation, menu disabled
 ```
 
-- `two`: show existing waveforms when already connected and valid; otherwise show djay logo or status/BPM. Use AX for BPM.
-- `four`: show text/status, no waveform samples; keep MIDI, lights, hotcues, loop, FX, scheduling and independent BPM for all active assigned decks.
-- `unknown`: preserve last confirmed layout if credible; otherwise default to a safe non-waveform mode.
-- Avoid changing deck assignments when djay changes layout without confirming that the intended X1 controller and corresponding CoreMIDI mapping exist.
-- If AX permission is denied, show `Layout detection unavailable` and allow manual fallback, with waveform-off defaults.
-- Allow UI language/locale tests; exact `Deck 4` / `Deck 2` labels may be absent outside English.
+## Validation matrix
 
-## Validation
+1. Launch, cancel dialog: no helper/port/controller access.
+2. Choose 4-deck with no System One helpers: no System One endpoints, no waveform menu or cached waveform rendering.
+3. Choose 4-deck after prior 2-deck session: no persisted setting reconnects waveform helper.
+4. Choose 2-deck: original 1/2 behavior, explicit Connect action works only when user invokes it.
+5. Change djay UI layout while X1 app is running: X1 **does not switch mode**. Instead fail safely for unreadable AX fields and advise restart with the matching mode.
+6. Simulate denied AX permissions: no wrong-deck values or phantom mode switching.
+7. With one physical X1, test Decks 1/2 and Decks 3/4 routing in separate sessions; with two devices, test independent HID assignment, feedback and reconnect.
+8. Verify 4-deck MIDI note/CC mapping and scheduled modifier on both deck pairs before release.
 
-- With one physical X1: toggle djay layout 2 -> 4 -> 2; verify detector result, status OLED output, and no forced waveform reconnection; exercise Deck 1/2 and Deck 3/4 profiles separately.
-- Launch in four-deck mode: waveform receiver never starts, and no System One MIDI endpoints are created by the new application.
-- Switch 2 -> 4 with waveform receiver active: waveform *display* immediately suppressed and a safe disconnect prompt appears; assert no unsolicited connect/disconnect while tracks are loaded.
-- Switch 4 -> 2: no automatic System One connection; user must explicitly connect before loading tracks.
-- Missing accessibility trust / localized menu / djay not running: unknown result, clearly reported, no speculative deck count.
-- With two X1s: ensure independently selected HID devices and no cross-deck MIDI/feedback leakage.
+## Reference and integration status
 
-## Integration status
+The existing [ddj-bridge DDJBridge.swift](https://github.com/fizzy2clou/ddj-bridge/blob/main/DDJBridge.swift) demonstrates mode-aware AX discovery, including Decks 3 and 4. Its automatic layout detector `detectLayout()` is **not needed for X1 mode selection**; use the relevant deck-specific AX readers and selectors instead.
 
-Specification and reference source only; complete X1 v2.0 buildable Rust/Swift source is not currently published in this repository. No compiled Mac app is changed by this commit.
+The public X1 repository does **not** currently contain the complete buildable Rust/Swift v2.0 application source. This is the agreed implementation contract; no compiled app has been modified or verified.
