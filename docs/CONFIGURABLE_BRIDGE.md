@@ -60,6 +60,8 @@ The bundles must have distinct bundle identifiers; these profiles are illustrati
 
 The complete local `X1_v2.0_Integrated_Headless_Kit` Rust/Swift rebuild source and a djay Decks 3/4 export are **not in this GitHub repository**. Integrating a config parser into the binary, implementing the UI, rebuilding the app and hardware tests remain outstanding.
 
-## Current layout and waveform policy (supersedes earlier waveform planning)
+## Startup-selected mode and AX policy (current decision)
 
-See [Automatic layout detection and four-deck waveform policy](AUTO_LAYOUT_AND_WAVEFORM_POLICY.md). Follow ddj-bridge's Accessibility menu-bar detection (Deck 4 / Deck 2 titles, unknown fallback) to select a **djay layout state** independently from physical controller assignment. In djay four-deck layout, **waveform rendering is disabled** and the center OLED shows BPM/status instead. Avoid auto-connecting or disconnecting System One during a performance because this can unload tracks or alter routing. The sample JSON waveform settings are preliminary and must be revised during source integration to implement this state machine.
+The app **asks for 2-deck or 4-deck mode on every startup** before launching any helper. This explicit selection determines AX element discovery and controller/deck assignments; **no automatic djay layout detector is required**. See [startup mode and waveform safety](AUTO_LAYOUT_AND_WAVEFORM_POLICY.md).
+
+In 4-deck mode the System One receiver **must never be launched**, and waveform connection/zoom menu commands must be hidden or disabled. The center OLED uses BPM/status instead. In 2-deck mode, waveform connection remains strictly manual before loading tracks. These constraints supersede the preliminary `waveform.mode: shared_readonly` example profiles, which will be revised when the local Rust/Swift source is integrated.
