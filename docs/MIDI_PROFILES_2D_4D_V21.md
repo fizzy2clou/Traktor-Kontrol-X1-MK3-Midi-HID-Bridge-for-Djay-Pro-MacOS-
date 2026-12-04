@@ -3,10 +3,10 @@
 The **two-deck endpoint names remain byte-for-byte unchanged**:
 
 - Two-deck input in djay: `X1 MK3 Bridge OUT`; feedback: `X1 MK3 Bridge IN`.
-- Four-deck Controller A: `X1 MK3 Bridge 4D A OUT`; feedback: `X1 MK3 Bridge 4D A IN`.
-- Four-deck Controller B: `X1 MK3 Bridge 4D B OUT`; feedback: `X1 MK3 Bridge 4D B IN`.
+- Four-deck Controller 1/2: `X1 MK3 Bridge 4D 1/2 OUT`; feedback: `X1 MK3 Bridge 4D 1/2 IN`.
+- Four-deck Controller 3/4: `X1 MK3 Bridge 4D 3/4 OUT`; feedback: `X1 MK3 Bridge 4D 3/4 IN`.
 
-Each djay port can have its own MIDI mapping. In the final four-deck app, Controller A targets Decks 1/2 and B targets 3/4. Different port names are a prerequisite for independent mappings, **not proof of working Deck 3/4 control**. The actual 4D B mapping still requires an exported djay Pro 6 example and hardware tests.
+Each djay port can have its own MIDI mapping. In the final four-deck app, Controller 1/2 targets Decks 1/2 and B targets 3/4. Different port names are a prerequisite for independent mappings, **not proof of working Deck 3/4 control**. The actual 4D 3/4 mapping still requires an exported djay Pro 6 example and hardware tests.
 
 The source distribution updated from the owner-supplied v2.0 archive introduces `patch_midi_profiles_v21.py` into the staged Rust build. It reads `X1_MIDI_PROFILE` with allowed values `two`, `four-a`, `four-b`; default `two`. The currently verified v2.1 Swift menu continues to **block all four-deck bridge startup**, since existing MIDI events, AX reader and OLED feedback are still two-deck-oriented.
 
