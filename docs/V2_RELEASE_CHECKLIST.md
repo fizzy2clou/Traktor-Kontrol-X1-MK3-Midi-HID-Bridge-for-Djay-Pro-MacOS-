@@ -1,5 +1,7 @@
 # v2.0 public release checklist
 
+> **Status correction (December 4, 2026):** [v2.0 was publicly released on December 3, 2026](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0), with separate binary and source `REVIEW` ZIP attachments. Many checkboxes and “not published” statements below are **historical records from before publication**. Publishing did not automatically complete their privacy, licensing, source correspondence or second-Mac verification. These outstanding checks remain relevant.
+
 The developer reports the integrated v2.0 app **builds and works on the development Apple Silicon Mac**. This is not the same as a completed public release.
 
 - [x] Rust release build and center-waveform unit tests passed locally.
@@ -13,8 +15,8 @@ The developer reports the integrated v2.0 app **builds and works on the developm
 - [ ] Verify mapping installation, both decks, both banks, Sync on/off, play, hotcues, loops, Neural Mix acapella/instrumental, pre-trigger configuration and lighting.
 - [ ] Test the generated installer **on a second Apple Silicon Mac**; confirm permissions/Gatekeeper instructions without globally disabling macOS safeguards.
 - [ ] Ensure only intended source, mapping, docs, and release binaries are published; no logs/cache/build outputs.
-- [ ] Publish v2.0 GitHub release asset, checksums, installation requirements, known limitations and upstream notices.
-- [ ] After release asset exists, update README's v2.0 download link and publication status.
+- [x] Publish v2.0 binary and source ZIP release assets (December 3, 2026). [ ] Independently inspect those exact release assets, check checksums, notices and reproducible source correspondence.
+- [x] Correct the README release links and current publication status (December 4, 2026).
 
 **Runtime safety warning:** System One Connect may unload both djay decks or change audio routing. Connect only before loading tracks, not during a performance.
 
@@ -74,3 +76,10 @@ Binary review ZIP SHA-256: `f31a42a9f1a1f6305aeda5cf29b05e3608fc0c83c171337378fe
 Source review ZIP SHA-256: `93b14e5b75fd5a47506af12313776085d597be32a5dc9b56d3ac263dfbbff762`.
 
 Neither ZIP has been uploaded to GitHub. The signed app is unchanged.
+
+## Current download locations and pending source verification
+
+- [Published binary ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Binary_With_Notices_REVIEW.zip)
+- [Published source ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Source_With_Notices_REVIEW.zip)
+
+The `main` tree does not contain the full v2.0 buildable source checkout, but a separate source archive **does** exist as a release asset. We have verified the GitHub attachment and filename, **not independently inspected its member list or rebuilt it in this documentation update**. Do not equate those two facts with missing source. Historical claims in the dated sections above that no assets were uploaded describe the earlier state before December 3. Compare the published ZIPs against candidate hashes before asserting byte-for-byte identity. The [2-/4-deck development PR](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/pull/3) is a separate draft and not part of v2.0.
