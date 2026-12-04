@@ -59,3 +59,7 @@ The bundles must have distinct bundle identifiers; these profiles are illustrati
 ## Open integration dependency
 
 The complete local `X1_v2.0_Integrated_Headless_Kit` Rust/Swift rebuild source and a djay Decks 3/4 export are **not in this GitHub repository**. Integrating a config parser into the binary, implementing the UI, rebuilding the app and hardware tests remain outstanding.
+
+## Current layout and waveform policy (supersedes earlier waveform planning)
+
+See [Automatic layout detection and four-deck waveform policy](AUTO_LAYOUT_AND_WAVEFORM_POLICY.md). Follow ddj-bridge's Accessibility menu-bar detection (Deck 4 / Deck 2 titles, unknown fallback) to select a **djay layout state** independently from physical controller assignment. In djay four-deck layout, **waveform rendering is disabled** and the center OLED shows BPM/status instead. Avoid auto-connecting or disconnecting System One during a performance because this can unload tracks or alter routing. The sample JSON waveform settings are preliminary and must be revised during source integration to implement this state machine.
