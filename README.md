@@ -14,13 +14,17 @@ A community-built macOS HID-to-MIDI bridge connecting the **Native Instruments T
 
 **v2.0 is now public:** [v2.0 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0) includes a [binary ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Binary_With_Notices_REVIEW.zip) and a separate [source ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Source_With_Notices_REVIEW.zip). Publication does not establish an independent clean rebuild or second-Mac test. Do not download v1.1 expecting v2.0 features.
 
-## v2.1 RC2 community source candidate (December 4, 2026)
+## v2.1 RC2 community source build (updated December 7, 2026)
 
-The project owner has verified **v2.1 RC2 with one physical X1 MK3** on Apple Silicon macOS, including 2-deck and 4-deck (1/2 or 3/4) modes, unified Keep/Swap assignment, MIDI/LED/OLED feedback, direct AX loop-size startup and time/progress. The new four-deck runtime **supports up to two X1 MK3 controllers**, but the simultaneous two-controller configuration **has not been hardware-tested**. Volunteers can help debug it.
+The owner reports that the latest v2.1 RC2 build is **working with one physical X1 MK3** on Apple Silicon macOS. It supports a startup choice between **2 Decks** (original features and optional System One waveforms) and **4 Decks** (assign one or two X1s with Keep / Swap / Cancel). With one X1, Swap selects Decks 3/4 rather than 1/2. The four-deck mode includes independent MIDI/LED/OLED states, AX loop-size startup reading and **live AX BPM on Decks 1–4** with OSC fallback.
 
-[Read the v2.1 RC2 community release notes and testing instructions](docs/V21_RC2_COMMUNITY_RELEASE.md).
+**New OLED time option:** The macOS menu-bar item **Show remaining track time** is enabled by default. Switch it off to show elapsed time; switch it back on for remaining time. The setting works live in both 2- and 4-deck modes and is remembered between app launches.
 
-**Download status:** The v2.1 RC2 source ZIP has been prepared, but it **has not yet been uploaded as a GitHub Release asset**. Do not confuse draft [PR #3](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/pull/3) with a complete downloadable v2.1 release. The public v2.0 release remains available below.
+**Latest source ZIP to upload to GitHub Releases:** `X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip` (SHA-256 `03abc5c807a52de5171531292d3883b999131f79b338190e2ffa8dae11fb3288`). This is a **source build kit**, not a prebuilt/notarized app. The earlier time-menu ZIP had a build-time patch-anchor failure; use the **BUILD_FIX** package instead.
+
+**Hardware status:** One-X1 modes are owner-tested. Operating **two physical X1s simultaneously remains unverified** and is offered for community testing/debugging, not guaranteed live-performance use.
+
+[RC2 community instructions, feature details and the updated asset checksum](docs/V21_RC2_COMMUNITY_RELEASE.md). **GitHub release asset status must be verified separately:** editing documentation does not upload this ZIP or replace an existing asset. The v2.0 public release remains available below.
 
 ## v2.0 features verified on the development setup
 
