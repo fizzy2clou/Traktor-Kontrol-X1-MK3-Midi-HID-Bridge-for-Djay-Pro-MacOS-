@@ -1,8 +1,16 @@
 # v2.1 RC2 — community test source release
 
-**Status (December 4, 2026):** Owner-tested with one X1 MK3 on Apple Silicon macOS. Source distribution has been prepared as `X1_v2.1_RC2_Public_Source_With_Notices.zip` (SHA-256: `230d22da72246a2c3f2998d94b5343486f2514f552deffeb8c92014d16f55ac8`). **The ZIP is not yet attached to a GitHub Release**; do not announce a downloadable GitHub release until an asset exists.
+**Status (December 7, 2026):** Owner-tested with one X1 MK3 on Apple Silicon macOS. The latest reported working source ZIP is **`X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip`**, SHA-256 **`03abc5c807a52de5171531292d3883b999131f79b338190e2ffa8dae11fb3288`**. It supersedes the earlier RC2 ZIPs for new downloads. This documentation update does not upload or replace GitHub Release assets: verify that the named ZIP is attached before announcing a GitHub download.
 
 This is a **source package**, not a prebuilt, signed or notarized app. The download must contain the Rust/Cargo project, vendored Encdr, Swift menu-bar sources, mapping files, required build scripts and complete third-party notices. Follow the source archive's `GITHUB_RELEASE_NOTES_V21_RC2.md` and its build instructions. Run `bash BUILD_V21_DEV.command` from the `X1_v2.0_Source_Candidate/X1_v2.0_Integrated_Headless_Kit` directory; a separate app is built into Downloads.
+
+## Live BPM and OLED time display (latest RC2 update)
+
+- **Four-deck mode:** live Accessibility BPM monitor covers **Decks 1–4**, with OSC BPM retained as a fallback. The original two-deck AX BPM monitor is unchanged.
+- **Menu item:** **Show remaining track time**, checked by default. Checked shows a negative remaining-time value such as `-03:14`; unchecked shows elapsed time such as `01:46`. The setting applies to both outer time OLEDs of every connected controller, in **2-deck mode** and **4-deck mode** (one or two X1s).
+- The menu can be toggled while the bridge is running, without restarting djay or reconnecting the controller. The menu app remembers the preference with macOS UserDefaults. The workers poll a process-scoped setting file; if unavailable, they default to remaining time.
+- Track progress bars, loop-size initialization, MIDI mappings, LEDs, assignment confirmation, and optional two-deck System One waveforms are not intentionally changed by the time-display update.
+- The owner reports that the corrected build is working. This is not an independent multi-Mac certification, and **two physical X1s simultaneously remain unverified**.
 
 ## Startup behavior
 
@@ -30,6 +38,6 @@ The project is unofficial and not affiliated with Native Instruments or Algoridd
 ## Publication checklist
 
 1. GitHub repository owner creates a **pre-release** tagged `v2.1-rc2` at the intended source commit and explicitly marks **pre-release**.
-2. Upload **`X1_v2.1_RC2_Public_Source_With_Notices.zip`** as a GitHub Release asset. Verify SHA-256 `230d22da72246a2c3f2998d94b5343486f2514f552deffeb8c92014d16f55ac8`.
-3. Paste release notes from `GITHUB_RELEASE_NOTES_V21_RC2.md`. Confirm download actually works before linking from the repository README.
+2. Upload **`X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip`** as the GitHub Release asset (and remove the superseded RC2 source ZIP if replacing it). Verify SHA-256 `03abc5c807a52de5171531292d3883b999131f79b338190e2ffa8dae11fb3288`.
+3. Update the GitHub Release description to mention **four-deck AX BPM** and **Show remaining track time** (works in 2-/4-deck mode). Confirm the actual asset download and checksum before linking it from the repository README.
 4. Keep v2.0 release assets available for rollback. Never claim a prebuilt app or a fully validated two-controller rig.
