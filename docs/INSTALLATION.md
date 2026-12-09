@@ -2,7 +2,9 @@
 
 ## v2.1 RC2 — install the compiled application (recommended for regular users)
 
-The prepared Apple Silicon download is **`X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip`** (SHA-256: `f746fb9279d7ce91f2f82b761a611d4dbe9c68afaf5522465db41e3b34852d64`). Get it from the repository's [GitHub Releases](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases) **after the maintainer uploads the release asset**. This is a **compiled application**, not an installer or source archive. **You do not need Terminal, Rust, Cargo, Swift, or Xcode to compile it.**
+The corrected Apple Silicon download is **`X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip`** (SHA-256: `f8770a984c1cd55f08b2b18ca2064c54838b81b99440c5d2303e47e4139197b0`). Get it from the repository's [GitHub Releases](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases) **after the maintainer uploads the release asset**. This is a **compiled application**, not an installer or source archive. **You do not need Terminal, Rust, Cargo, Swift, or Xcode to compile it.**
+
+**macOS compatibility:** The previous compiled RC2 ZIP required macOS 27.2 by mistake. The replacement ZIP contains ARM64 executables declaring a **minimum macOS version of 13.0** and was launched successfully on **macOS 26.7.3**. This does not guarantee operation on every system. **Do not use the previous incompatible compiled ZIP.**
 
 1. Download and extract the ZIP on an **Apple Silicon (arm64) Mac**.
 2. Move **`X1 djay Bridge v2.1 DEV.app`** into **Applications**; it is a menu-bar app, so it may not open a standard window.
@@ -16,14 +18,32 @@ The prepared Apple Silicon download is **`X1_v2.1_RC2_Compiled_Apple_Silicon_Wit
 
 **Common confusion:** If Terminal displays only `bash-3.2# Installation and source downloads — v2.1 RC2 / v2.0
 
+## v2.1 RC2 — install the compiled application (recommended for regular users)
+
+The corrected Apple Silicon download is **`X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip`** (SHA-256: `f8770a984c1cd55f08b2b18ca2064c54838b81b99440c5d2303e47e4139197b0`). Get it from the repository's [GitHub Releases](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases) **after the maintainer uploads the release asset**. This is a **compiled application**, not an installer or source archive. **You do not need Terminal, Rust, Cargo, Swift, or Xcode to compile it.**
+
+**macOS compatibility:** The previous compiled RC2 ZIP required macOS 27.2 by mistake. The replacement ZIP contains ARM64 executables declaring a **minimum macOS version of 13.0** and was launched successfully on **macOS 26.7.3**. This does not guarantee operation on every system. **Do not use the previous incompatible compiled ZIP.**
+
+1. Download and extract the ZIP on an **Apple Silicon (arm64) Mac**.
+2. Move **`X1 djay Bridge v2.1 DEV.app`** into **Applications**; it is a menu-bar app, so it may not open a standard window.
+3. Launch it through Finder. The app is **ad-hoc signed, not Apple-notarized**, so macOS may require the normal **right-click → Open** or **System Settings → Privacy & Security** approval. Do not turn off Gatekeeper or SIP globally.
+4. Allow the app and any relevant helpers to use **Accessibility** as macOS requires. Start djay Pro 6 and configure OSC output to **`127.0.0.1:10000`**.
+5. Connect the X1 MK3. Choose **2 Decks** or **4 Decks** when the menu-bar app starts. In 4-deck mode, the controller shows its default numbers before **Keep / Swap / Cancel**. With one X1, Swap chooses Decks 3/4; with two X1s, it exchanges 1/2 with 3/4.
+6. Import the included **`X1 MK3 Bridge Two Banks.djayMidiMapping`** if djay does not automatically load the correct mapping, and select the corresponding virtual MIDI output/input.
+7. The **Show remaining track time** menu option toggles remaining versus elapsed time on the OLED displays and is saved across launches.
+
+**Requirements and warnings:** Designed for Apple Silicon macOS and djay Pro 6. One X1 is owner-verified; **two physical X1s simultaneously are not hardware-verified**. In 2-deck mode only, optional System One waveform connection can unload djay decks or change audio routing; connect before loading music, never during a performance. The compiled ZIP carries collected license notices with an explicitly incomplete review; this is not a claim of full redistribution clearance. The **source ZIP** remains a separate release asset for rebuilding and auditing.
+
 , nothing is installing; that is just a shell prompt. Recipients of the compiled ZIP need not open Terminal at all.
 
 ---
 
-## v2.1 RC2 — build from the source release ZIP (December 2026)
+## v2.1 RC2 — build from source (developer option)
 
 **Latest owner-tested source filename:** `X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip`  
 **SHA-256:** `03abc5c807a52de5171531292d3883b999131f79b338190e2ffa8dae11fb3288`
+
+**Source build compatibility note:** The previously published `...Time_Display_Menu_BUILD_FIX.zip` may rebuild Swift helpers with a newer minimum macOS version. For builds intended to run on macOS 26, use the separately prepared **`X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip`** source archive instead, if it is attached to GitHub Releases. Its build script explicitly targets macOS 13 and checks every bundled executable. The copy-paste command below is retained only for the older source archive; it is **not the recommended route for macOS 26**. Regular users should install the corrected compiled ZIP above.
 
 This is a **source ZIP**, not a precompiled installer or a notarized macOS application. Download that exact ZIP from the repository's [Releases page](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases) **if it appears as an attached asset**. The older `...Time_Display_Menu_Source.zip` is known to fail during build patching; choose `...BUILD_FIX.zip`. An asset only becomes available when the maintainer uploads it; the documentation alone does not publish the ZIP.
 
