@@ -1,42 +1,31 @@
 # Installation and source downloads — v2.1 RC2 / v2.0
 
-## v2.1 RC2 — install the compiled application (recommended for regular users)
+## v2.1 RC2 — install the compiled app
 
-The updated Apple Silicon download (including additional four-deck MIDI mappings) is **`X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip`** (SHA-256: `828c0bc91bb017544b59a55f8c68a78a9bc6a1a9eabd459d7cfa39a598d87f5b`). **Confirmed uploaded to the [v2.1 RC2 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.1-rc):** [download the compiled ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip). Its published GitHub SHA-256 digest matches the checksum shown here. This is a **compiled application**, not an installer or source archive. **You do not need Terminal, Rust, Cargo, Swift, or Xcode to compile it.**
+**Release notice (December 9, 2026):** The maintainer found that the last compiled ZIP uploaded to the [v2.1 RC2 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.1-rc) was not the intended file. A replacement is being prepared; do **not** treat the currently listed compiled ZIP as the corrected distribution until GitHub's attached asset matches the intended filename and checksum.
 
-**macOS compatibility:** The previous compiled RC2 ZIP required macOS 27.2 by mistake. The replacement ZIP contains ARM64 executables declaring a **minimum macOS version of 13.0** and was launched successfully on **macOS 26.7.3**. This does not guarantee operation on every system. **Do not use the previous incompatible compiled ZIP.**
+**Intended compiled ZIP:** `X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip`  
+**SHA-256 of the provided ZIP:** `b2b93661cddcdbe5660ad975c685bfbe1618bfb08bef488cf9626a44b748826a` (verified locally, **not yet verified on GitHub**).
 
-1. Download and extract the ZIP on an **Apple Silicon (arm64) Mac**.
-2. Move **`X1 djay Bridge v2.1 DEV.app`** into **Applications**; it is a menu-bar app, so it may not open a standard window.
-3. Launch it through Finder. The app is **ad-hoc signed, not Apple-notarized**, so macOS may require the normal **right-click → Open** or **System Settings → Privacy & Security** approval. Do not turn off Gatekeeper or SIP globally.
-4. Allow the app and any relevant helpers to use **Accessibility** as macOS requires. Start djay Pro 6 and configure OSC output to **`127.0.0.1:10000`**.
-5. Connect the X1 MK3. Choose **2 Decks** or **4 Decks** when the menu-bar app starts. In 4-deck mode, the controller shows its default numbers before **Keep / Swap / Cancel**. With one X1, Swap chooses Decks 3/4; with two X1s, it exchanges 1/2 with 3/4.
-6. Import the **included deck-pair MIDI mappings** for the modes you want to use. For four-deck mode, configure the mapping for **Decks 1/2** on the bridge's 1/2 virtual MIDI endpoint and the mapping for **Decks 3/4** on its 3/4 virtual MIDI endpoint. With one X1, use the deck-pair mapping matching the Keep/Swap assignment. The actual mapping filenames inside this newly uploaded ZIP could not be independently inspected, so identify them by their 1/2 and 3/4 roles rather than assuming older file names. Do **not** substitute an MK1 or legacy two-deck-only profile.
-7. The **Show remaining track time** menu option toggles remaining versus elapsed time on the OLED displays and is saved across launches.
+The intended ZIP was inspected and includes `X1 djay Bridge v2.1 DEV.app` plus all three mappings:
 
-**Requirements and warnings:** Designed for Apple Silicon macOS and djay Pro 6. One X1 is owner-verified; **two physical X1s simultaneously are not hardware-verified**. In 2-deck mode only, optional System One waveform connection can unload djay decks or change audio routing; connect before loading music, never during a performance. The compiled ZIP carries collected license notices with an explicitly incomplete review; this is not a claim of full redistribution clearance. The **source ZIP** remains a separate release asset for rebuilding and auditing.
+- **Original two-bank mapping:** `X1 MK3 Bridge Two Banks.djayMidiMapping`
+- **Four-deck, Decks 1/2:** `X1_MK3_Bridge_Decks_1-2.djayMidiMapping`
+- **Four-deck, Decks 3/4:** `X1_MK3_Bridge_Decks_3-4.djayMidiMapping`
 
-**Troubleshooting:** If buttons work but OLED displays are white or show no track feedback, verify that the selected bridge deck mode, OSC output to `127.0.0.1:10000`, corresponding virtual MIDI endpoint, and deck-pair mapping are consistent. MIDI mapping affects controls/feedback but cannot alone repair an HID OLED initialization failure. Confirm whether the upper meters are updating before treating it as a display hardware issue.
+Once the corrected compiled ZIP is uploaded to GitHub Releases, install as follows:
 
-**Common confusion:** If Terminal displays only `bash-3.2# Installation and source downloads — v2.1 RC2 / v2.0
+1. Download the ZIP, confirm the SHA-256 checksum, and extract it on an Apple Silicon Mac. **There is no need to compile Rust or Swift.**
+2. Move `X1 djay Bridge v2.1 DEV.app` to Applications. Launch via Finder and use the standard macOS Open / Privacy & Security process if prompted; the build is not Apple-notarized. Do not disable Gatekeeper or SIP globally.
+3. Grant Accessibility permission as required, connect the X1 MK3 and configure djay Pro 6 OSC output to `127.0.0.1:10000`.
+4. Choose **2 Decks** or **4 Decks** on startup. In four-deck mode, use Keep/Swap to select the 1/2 or 3/4 assignment; use the exact matching Decks 1/2 or Decks 3/4 mapping and virtual MIDI endpoint. The original two-bank mapping remains in the archive for legacy/two-deck use.
+5. Open the menu-bar application controls as needed; **Show remaining track time** switches to elapsed time when disabled.
 
-## v2.1 RC2 — install the compiled application (recommended for regular users)
+**Testing status:** The corrected build family was launched on macOS 26.7.3 with one X1. Two physical X1s simultaneously are still unverified. Connecting optional System One waveforms (2-deck mode only) may unload tracks or alter audio routing; connect before loading music.
 
-The corrected Apple Silicon download is **`X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip`** (SHA-256: `828c0bc91bb017544b59a55f8c68a78a9bc6a1a9eabd459d7cfa39a598d87f5b`). Get it from the repository's [GitHub Releases](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases) **after the maintainer uploads the release asset**. This is a **compiled application**, not an installer or source archive. **You do not need Terminal, Rust, Cargo, Swift, or Xcode to compile it.**
+**Display troubleshooting:** If controls work but some OLED displays remain white, first check whether upper meters move and whether the problem occurs in 2-deck mode, 4-deck mode or both. MIDI mapping alone cannot repair HID display initialization.
 
-**macOS compatibility:** The previous compiled RC2 ZIP required macOS 27.2 by mistake. The replacement ZIP contains ARM64 executables declaring a **minimum macOS version of 13.0** and was launched successfully on **macOS 26.7.3**. This does not guarantee operation on every system. **Do not use the previous incompatible compiled ZIP.**
-
-1. Download and extract the ZIP on an **Apple Silicon (arm64) Mac**.
-2. Move **`X1 djay Bridge v2.1 DEV.app`** into **Applications**; it is a menu-bar app, so it may not open a standard window.
-3. Launch it through Finder. The app is **ad-hoc signed, not Apple-notarized**, so macOS may require the normal **right-click → Open** or **System Settings → Privacy & Security** approval. Do not turn off Gatekeeper or SIP globally.
-4. Allow the app and any relevant helpers to use **Accessibility** as macOS requires. Start djay Pro 6 and configure OSC output to **`127.0.0.1:10000`**.
-5. Connect the X1 MK3. Choose **2 Decks** or **4 Decks** when the menu-bar app starts. In 4-deck mode, the controller shows its default numbers before **Keep / Swap / Cancel**. With one X1, Swap chooses Decks 3/4; with two X1s, it exchanges 1/2 with 3/4.
-6. Import the included **`X1 MK3 Bridge Two Banks.djayMidiMapping`** if djay does not automatically load the correct mapping, and select the corresponding virtual MIDI output/input.
-7. The **Show remaining track time** menu option toggles remaining versus elapsed time on the OLED displays and is saved across launches.
-
-**Requirements and warnings:** Designed for Apple Silicon macOS and djay Pro 6. One X1 is owner-verified; **two physical X1s simultaneously are not hardware-verified**. In 2-deck mode only, optional System One waveform connection can unload djay decks or change audio routing; connect before loading music, never during a performance. The compiled ZIP carries collected license notices with an explicitly incomplete review; this is not a claim of full redistribution clearance. The **source ZIP** remains a separate release asset for rebuilding and auditing.
-
-, nothing is installing; that is just a shell prompt. Recipients of the compiled ZIP need not open Terminal at all.
+**Terminal note:** A prompt like `bash-3.2$` is normal. Recipients of the compiled app do not need Terminal to build it.
 
 ---
 
@@ -83,7 +72,7 @@ The earlier v2.0 source archive is **not currently an attached asset**. Do not i
 
 ## Development and rebuilding
 
-The older original v2.0 source ZIP is **not attached** to the currently published GitHub releases. For v2.1 development, the newer [RC2 source build](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip) can be inspected, but it predates the macOS 26 deployment-target fix. To reproduce the current compiled application on macOS 26, the maintainer should upload the separate `X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip` source archive.
+The older original v2.0 source ZIP is **not attached** to the currently published GitHub releases. For v2.1 development, the newer [RC2 source build](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip) can be inspected, but it predates the macOS 26 deployment-target fix. The corrected `X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip` source archive is attached to the v2.1 RC2 prerelease.
 
 The [draft PR #3](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/pull/3) contains historical design work and is **not** the source of the latest compiled v2.1 RC2 app. See [architecture](V2_ARCHITECTURE.md) and [release checklist](V2_RELEASE_CHECKLIST.md).
 
