@@ -15,14 +15,16 @@ A community-built macOS HID-to-MIDI bridge connecting the **Native Instruments T
 
 ## Download v2.1 RC2
 
-**Recommended for users:** [Download the compiled Apple Silicon macOS app](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip) — `X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip`
+**Recommended for users:** [Download the updated compiled Apple Silicon macOS app](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip) — `X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip`
 
-- SHA-256: `f8770a984c1cd55f08b2b18ca2064c54838b81b99440c5d2303e47e4139197b0` (**verified against GitHub Release asset metadata**).
-- Ready-to-run `X1 djay Bridge v2.1 DEV.app` and djay MIDI mapping; **no Rust, Cargo, Swift or source compilation required**.
+- SHA-256: `828c0bc91bb017544b59a55f8c68a78a9bc6a1a9eabd459d7cfa39a598d87f5b` (**verified against the newly uploaded GitHub Release asset metadata on December 9, 2026**).
+- Ready-to-run `X1 djay Bridge v2.1 DEV.app` and updated separate MIDI mappings for **Decks 1/2** and **Decks 3/4**; **no Rust, Cargo, Swift or source compilation required**.
 - Apple Silicon ARM64. All bundled executables declare a minimum of macOS **13.0**; the owner confirmed successful launch on macOS **26.7.3** after fixing the earlier erroneous 27.2 deployment requirement. Ad-hoc signed, **not notarized**; third-party notice review remains incomplete.
 - Each launch offers **2 Decks** (full original operation and optional System One waveforms) or **4 Decks** (one or two X1s and Keep / Swap / Cancel OLED deck assignment). With one X1, Swap selects 3/4. Four-deck live AX BPM covers Decks 1–4 with OSC fallback; direct AX loop initialization, time/progress, MIDI and LED/OLED feedback are retained.
 - Menu option **Show remaining track time** switches remaining/elapsed clock displays live in both modes, with preference saved.
 - **One-X1 setups are hardware-tested; two-X1 simultaneous operation is experimental and not physically verified.** Do not rely on experimental configurations during a live set.
+
+**MIDI mapping setup:** Use the mapping matching the selected deck pair/virtual MIDI endpoint, particularly for Decks 3/4. Avoid reusing an old MK1 or 2-deck-only profile for four-deck operation. The precise mapping filenames in the newly uploaded compiled ZIP have not been independently verified.
 
 See [compiled installation instructions](docs/INSTALLATION.md) and [community verification/release notes](docs/V21_RC2_COMMUNITY_RELEASE.md).
 
