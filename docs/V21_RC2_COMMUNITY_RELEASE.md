@@ -2,17 +2,21 @@
 
 **Release:** [v2.1 RC2 prerelease](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.1-rc). The owner verified operation with **one X1 MK3**, including 2-deck mode, either four-deck assignment, Keep/Swap, loop startup, and MIDI/LED/OLED state. **Simultaneous use of two physical X1 controllers remains untested.**
 
-## Ready-to-run compiled app — uploaded and verified
+## Compiled app — corrected ZIP pending GitHub replacement
 
-**[Download the corrected macOS-compatible compiled ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip)**
+**Status:** The latest currently attached compiled ZIP is the **wrong upload**. The intended replacement ZIP has been provided locally and verified, but it is **not yet confirmed as an attached GitHub Release asset**.
 
-- **Filename:** `X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip`
-- **SHA-256 (GitHub asset digest):** `828c0bc91bb017544b59a55f8c68a78a9bc6a1a9eabd459d7cfa39a598d87f5b`
-- Contains the compiled Apple Silicon `X1 djay Bridge v2.1 DEV.app`, updated MIDI mappings for separate Decks **1/2** and **3/4** usage, installation guidance and collected notices. The filenames inside this newly uploaded ZIP have not been independently inspected. **No Rust, Swift, Cargo or source compilation is required.**
-- The prior compiled release ZIP required macOS **27.2** by mistake and could not launch on macOS 26. All bundled binaries in the replacement have minimum macOS **13.0**, and the owner confirmed launch on **macOS 26.7.3**. This does not guarantee every Mac configuration.
-- The application is ad-hoc signed, **not Apple-notarized**. License/notice review remains incomplete.
+- **Intended filename:** `X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip`
+- **SHA-256 of supplied ZIP:** `b2b93661cddcdbe5660ad975c685bfbe1618bfb08bef488cf9626a44b748826a`
+- **ZIP integrity:** Passed.
+- **Confirmed included mappings:**
+  - `X1 MK3 Bridge Two Banks.djayMidiMapping`
+  - `X1_MK3_Bridge_Decks_1-2.djayMidiMapping`
+  - `X1_MK3_Bridge_Decks_3-4.djayMidiMapping`
 
-**Four-deck MIDI mapping setup:** Import the profile for Decks 1/2 against the 1/2 CoreMIDI virtual endpoint, and the Decks 3/4 profile against the 3/4 endpoint. One X1 can be assigned to either pair via Keep/Swap; two X1s running together are still unverified. Do not assume a legacy MK1 or older single 2-deck mapping is interchangeable.\n\nSee [installation instructions](INSTALLATION.md) for Finder installation, macOS security prompts, Accessibility authorization and djay OSC setup.
+The compiled bundle is intended for Apple Silicon, uses an ad-hoc signature, and is not notarized. The owner successfully launched the deployment-target-corrected build on macOS 26.7.3; this newly supplied archive has not been independently launched on another Mac. The project is not guaranteed for every Mac configuration; two X1s simultaneously remain unverified.
+
+**Installation:** Once the corrected ZIP is uploaded, use the exact mapping associated with the chosen deck pair and virtual MIDI endpoint. See [installation instructions](INSTALLATION.md). Until the GitHub checksum matches the intended archive, the compiled asset should not be advertised as the corrected download.
 
 ## Current source and older misplaced archive
 
@@ -53,12 +57,8 @@ The project is unofficial and not affiliated with Native Instruments or Algoridd
 
 ## Maintainer release housekeeping
 
-The newly replaced compiled asset with additional deck-pair MIDI mappings is **uploaded and its GitHub checksum verified**, and users can download it directly from the v2.1 RC2 prerelease. No further binary upload is needed for this build.
+1. Replace the wrong compiled GitHub Release ZIP with the intended `X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip` file and verify SHA-256 `b2b93661cddcdbe5660ad975c685bfbe1618bfb08bef488cf9626a44b748826a` against the live asset metadata.
+2. Update the GitHub Release description after the replacement; do not publish the wrong binary filename or checksum.
+3. The latest deployment-target-fixed source ZIP is already attached to v2.1 RC2. The older December 7 v2.1 source ZIP remains incorrectly attached to v2.0 and can be removed or moved. Preserve the original v2.0 binary.
 
-Remaining manual tasks:
-
-1. **Edit the GitHub v2.1-rc Release description:** Update the compiled filename and SHA-256 to the latest upload and document the additional Decks 1/2 and Decks 3/4 MIDI mappings. Remove the obsolete claim that the old binary is the current asset.
-2. **Source asset status:** The macOS 26 deployment-target-fixed source ZIP is uploaded to v2.1 RC2. An older December 7 v2.1 source ZIP is still attached to v2.0 and should be removed or relocated. The v2.0 binary should remain available.
-3. Keep the original v2.0 compiled binary available for rollback. Keep the two-controller functionality labeled **hardware unverified**.
-
-The repository `main` tree primarily contains docs and notices, not the complete integrated Rust/Swift project. The historic [draft PR #3](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/pull/3) is not the current RC2 application source.
+The `main` branch primarily contains documentation and notices; the current application source is distributed as a Release ZIP. Simultaneous dual-X1 use remains a community experiment.
