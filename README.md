@@ -14,6 +14,12 @@ A community-built macOS HID-to-MIDI bridge connecting the **Native Instruments T
 
 **v2.0 is now public:** [v2.0 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0) includes a [binary ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Binary_With_Notices_REVIEW.zip) and a separate [source ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Source_With_Notices_REVIEW.zip). Publication does not establish an independent clean rebuild or second-Mac test. Do not download v1.1 expecting v2.0 features.
 
+## v2.1 RC2 — compiled Apple Silicon app (community test, December 9, 2026)
+
+**For most users:** Download the compiled Apple Silicon application ZIP from [GitHub Releases](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases) **once the maintainer has uploaded it**. The prepared compiled asset is `X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip` (SHA-256 `f746fb9279d7ce91f2f82b761a611d4dbe9c68afaf5522465db41e3b34852d64`). It contains `X1 djay Bridge v2.1 DEV.app`, the djay MIDI mapping, and collected third-party license notices; notice review remains incomplete. Extract, move the app to Applications, configure djay OSC (`127.0.0.1:10000`) and grant Accessibility permission. **No Rust/Swift/Cargo compilation is needed** for this binary ZIP.
+
+**Important:** This is an ad-hoc signed, non-notarized arm64 macOS build. The owner has verified one X1; using two physical X1s simultaneously is experimental and unverified. Read the [compiled app installation guide](docs/INSTALLATION.md) before use. The older source ZIP remains available for developer rebuilding. GitHub release upload is a separate step; documentation does **not** publish the asset.
+
 ## v2.1 RC2 community source build (updated December 7, 2026)
 
 The owner reports that the latest v2.1 RC2 build is **working with one physical X1 MK3** on Apple Silicon macOS. It supports a startup choice between **2 Decks** (original features and optional System One waveforms) and **4 Decks** (assign one or two X1s with Keep / Swap / Cancel). With one X1, Swap selects Decks 3/4 rather than 1/2. The four-deck mode includes independent MIDI/LED/OLED states, AX loop-size startup reading and **live AX BPM on Decks 1–4** with OSC fallback.
@@ -45,7 +51,7 @@ The verified local v2.0 app is **ad-hoc signed, not Apple Developer ID notarized
 
 ## Setup and development
 
-- [Install / build v2.1 RC2 (Bash or Zsh), plus v2.0 downloads](docs/INSTALLATION.md)
+- [Install compiled v2.1 RC2 app or build from source; v2.0 downloads](docs/INSTALLATION.md)
 - [v2.0 architecture and source/editing guide](docs/V2_ARCHITECTURE.md)
 - [Security, privacy, and license review](docs/PUBLISHING_SAFETY.md)
 - [Public release checklist](docs/V2_RELEASE_CHECKLIST.md)
