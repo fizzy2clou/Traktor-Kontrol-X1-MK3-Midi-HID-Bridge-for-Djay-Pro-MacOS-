@@ -4,34 +4,31 @@ A community-built macOS HID-to-MIDI bridge connecting the **Native Instruments T
 
 > An independent, unofficial, non-commercial hobby project developed primarily for personal use and shared freely with the community. Not affiliated with, endorsed by, or supported by Native Instruments, Algoriddim, or Rane. All trademarks belong to their respective owners. Provided as-is, without warranty or guaranteed support.
 
-## Release status (verified December 9, 2026)
+## Release status (December 9, 2026)
 
 | Version | Status |
 | --- | --- |
-| **[v2.1 RC2](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.1-rc)** | **Current community prerelease.** Compiled Apple Silicon app is uploaded and verified by GitHub's asset SHA-256; tested with one X1 MK3. Two physical X1s simultaneously remain hardware-unverified. |
-| **[v2.0](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0)** | Previous stable public release (December 3, 2026). Its compiled binary remains available. |
-| v1.2 | Historical tested build |
-| [v1.1](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v1.1) | Older published prerelease |
+| **v2.1 — menu-dialog fix** | **New app and source ZIPs prepared for maintainer upload.** Owner-tested fixed Swift menu dialogs; original HID/MIDI/OSC behavior preserved. |
+| **[v2.1 RC2](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.1-rc)** | Previous public community prerelease; currently hosts the earlier compiled and source packages. |
+| **[v2.0](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0)** | Earlier public release. |
 
-## Download v2.1 RC2
+## v2.1 menu-dialog fix — prepared downloads
 
-**Compiled app replacement in progress:** The maintainer has identified that the most recently uploaded compiled ZIP is the **wrong package**. Do not use the currently listed compiled asset as the definitive RC2 distribution until it is replaced.
+The owner rebuilt and successfully tested the fix for menu-bar settings dialogs that appeared to freeze the app. The Activity Monitor sample identified the `Blink warning` menu action waiting in `NSAlert.runModal()`. The updated Swift menu handler activates dialogs in the foreground and restores accessory mode afterward. The direct **Show remaining track time** toggle remains unchanged.
 
-**Intended replacement file:** `X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip` — SHA-256 `b2b93661cddcdbe5660ad975c685bfbe1618bfb08bef488cf9626a44b748826a` (verified against the locally supplied ZIP; **not yet verified as a GitHub Release asset**).
+**Compiled ZIP to upload:** `X1_v2.1_Compiled_Apple_Silicon_macOS26_Menu_Fix_With_Mappings_REVIEW.zip`  
+**SHA-256:** `9a59af68242454134a1e2c8f4a56ef37dea9d23a85f7d6fcf4009e579d3df81f`
 
-The intended ZIP includes `X1 djay Bridge v2.1 DEV.app` and these confirmed mapping files:
-- `X1 MK3 Bridge Two Banks.djayMidiMapping`
-- `X1_MK3_Bridge_Decks_1-2.djayMidiMapping`
-- `X1_MK3_Bridge_Decks_3-4.djayMidiMapping`
+**Source ZIP to upload:** `X1_v2.1_Source_macOS26_Menu_Fix_With_Mappings.zip`  
+**SHA-256:** `edff87d97cc0a0adc7fd9c9902f2e2b1ccb01f4b306e9e240a87ecb426e16df8`
 
-Once uploaded, get it from the [v2.1 RC2 release page](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.1-rc) and confirm the downloaded checksum matches the value above. It is a compiled Apple Silicon app, not a source build. The user-tested macOS 26 deployment-target fix remains part of this RC2 release family; the newly supplied ZIP has not yet been independently launched on another Mac.
+Both packages are **prepared locally but not yet verified as GitHub Release assets**. Use the [Releases page](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases) to check which files are actually uploaded; do not confuse them with the earlier RC2 archives.
 
-The bridge offers 2 Decks and 4 Decks at startup. In 4-deck mode, Keep/Swap assigns one X1 to 1/2 or 3/4; two-device operation remains physically unverified. Other features include independent MIDI/OLED/LED feedback, live AX BPM for decks 1–4, loop initialization, and the live remaining/elapsed track-time menu toggle. Optional System One waveforms are limited to 2-deck mode.
+The compiled package contains the app (`X1 djay Bridge v2.1 DEV.app`, internal version 2.1), the original **X1 MK3 Bridge Two Banks** mapping, and separate **Decks 1/2** and **Decks 3/4** mappings. No Rust/Swift tools are required to run the compiled ZIP. The executable bundle was copied unchanged from the owner's working build; all 10 Mach-O binaries are ARM64 with minimum macOS 13.0. It is ad-hoc signed, **not notarized**.
 
-See [installation and mapping instructions](docs/INSTALLATION.md) and [RC2 community release details](docs/V21_RC2_COMMUNITY_RELEASE.md).
+**Features:** 2-/4-deck launch choice, four-deck Keep/Swap deck-pair assignment, independent LEDs/OLEDs and virtual CoreMIDI pairs, AX loop-size and four-deck BPM data, live remaining/elapsed time toggle, plus optional two-deck System One waveforms. Two physical X1s running simultaneously remain **hardware-unverified**.
 
-**For developers:** [Download the current macOS 26 deployment-target-fixed source ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip), SHA-256 `20cab607215088ab055354a46c995d8cfe0f681b5e250a3b7fbbd6ae15f9b9fb`. The older December 7 time-menu source ZIP is still attached to the v2.0 Release by mistake and should not be used for macOS 26 rebuilds.
-The [v2.0 compiled binary](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Binary_With_Notices_REVIEW.zip) remains available. GitHub's v2.0 Release no longer contains the earlier `X1_v2.0_Source_With_Notices_REVIEW.zip` attachment, so older direct references to that file are obsolete.
+See [v2.1 release notes](docs/V21_MENU_DIALOG_FIX_RELEASE.md), [installation instructions](docs/INSTALLATION.md) and [older RC2 reference](docs/V21_RC2_COMMUNITY_RELEASE.md).
 
 ## v2.0 features verified on the development setup
 
