@@ -1,11 +1,41 @@
 # Installation and source downloads — v2.1 RC2 / v2.0
 
+## v2.1 — menu-dialog fix + three MIDI mappings (prepared for upload)
+
+**New compiled ZIP:** `X1_v2.1_Compiled_Apple_Silicon_macOS26_Menu_Fix_With_Mappings_REVIEW.zip`  
+SHA-256: `9a59af68242454134a1e2c8f4a56ef37dea9d23a85f7d6fcf4009e579d3df81f`
+
+**New source ZIP:** `X1_v2.1_Source_macOS26_Menu_Fix_With_Mappings.zip`  
+SHA-256: `edff87d97cc0a0adc7fd9c9902f2e2b1ccb01f4b306e9e240a87ecb426e16df8`
+
+Both files are **prepared for the next v2.1 GitHub upload**. Do not claim these filenames are already downloadable on GitHub until their Release asset names and digests have been checked. See [release notes](V21_MENU_DIALOG_FIX_RELEASE.md).
+
+**Compiled application — recommended:**
+
+1. Extract the new compiled ZIP on an Apple Silicon Mac. Copy `X1 djay Bridge v2.1 DEV.app` into Applications. No compilation is required.
+2. Launch it through Finder, allowing normal macOS Privacy & Security approval if necessary. The app is ad-hoc signed and not Apple-notarized; never disable Gatekeeper or SIP globally.
+3. Connect the X1 MK3. In djay Pro 6, configure OSC output to **`127.0.0.1:10000`** and grant macOS Accessibility permission for the bridge/required helpers.
+4. Import the correct included mapping according to the mode:
+   - `X1 MK3 Bridge Two Banks.djayMidiMapping` — original two-deck profile.
+   - `X1_MK3_Bridge_Decks_1-2.djayMidiMapping` — four-deck mode Decks 1/2.
+   - `X1_MK3_Bridge_Decks_3-4.djayMidiMapping` — four-deck mode Decks 3/4.
+5. Match each mapping with its corresponding virtual MIDI endpoint. On startup choose **2 Decks** or **4 Decks**; in four-deck mode, use **Keep/Swap** to assign the active pair.
+6. Check that **Blink warning** and other menu settings now open foreground dialogs, and that **Show remaining track time** still toggles immediately.
+
+The owner tested the new dialog fix. Use two-controller mode only for noncritical testing: simultaneous two-X1 operation is not yet hardware-verified. Optional 2-deck System One waveforms can unload djay tracks and alter audio routing; connect before loading music.
+
+**Source build:** Developers can extract the source ZIP and run `bash BUILD_V21_DEV.command` from `X1_v2.0_Source_Candidate/X1_v2.0_Integrated_Headless_Kit`. Rust/Cargo, Swift and Apple build tools are required. The source archive was structurally checked but not compiled in this environment.
+
+---
+
+### Previous v2.1 RC2 release instructions (archive reference)
+
 ## v2.1 RC2 — install the compiled app
 
-**Release notice (December 9, 2026):** The maintainer found that the last compiled ZIP uploaded to the [v2.1 RC2 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.1-rc) was not the intended file. A replacement is being prepared; do **not** treat the currently listed compiled ZIP as the corrected distribution until GitHub's attached asset matches the intended filename and checksum.
+**Historical note:** The previous RC2 compiled package was replaced and its checksum verified on GitHub. Prefer the new v2.1 menu-dialog-fix package above once uploaded; RC2 instructions below remain as a reference.
 
 **Intended compiled ZIP:** `X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip`  
-**SHA-256 of the provided ZIP:** `b2b93661cddcdbe5660ad975c685bfbe1618bfb08bef488cf9626a44b748826a` (verified locally, **not yet verified on GitHub**).
+**SHA-256 of the provided ZIP:** `b2b93661cddcdbe5660ad975c685bfbe1618bfb08bef488cf9626a44b748826a` (previous RC2 asset; see GitHub Releases).
 
 The intended ZIP was inspected and includes `X1 djay Bridge v2.1 DEV.app` plus all three mappings:
 
@@ -13,7 +43,7 @@ The intended ZIP was inspected and includes `X1 djay Bridge v2.1 DEV.app` plus a
 - **Four-deck, Decks 1/2:** `X1_MK3_Bridge_Decks_1-2.djayMidiMapping`
 - **Four-deck, Decks 3/4:** `X1_MK3_Bridge_Decks_3-4.djayMidiMapping`
 
-Once the corrected compiled ZIP is uploaded to GitHub Releases, install as follows:
+For the previous RC2 compiled ZIP, installation was as follows:
 
 1. Download the ZIP, confirm the SHA-256 checksum, and extract it on an Apple Silicon Mac. **There is no need to compile Rust or Swift.**
 2. Move `X1 djay Bridge v2.1 DEV.app` to Applications. Launch via Finder and use the standard macOS Open / Privacy & Security process if prompted; the build is not Apple-notarized. Do not disable Gatekeeper or SIP globally.
