@@ -2,7 +2,7 @@
 
 ## v2.1 RC2 — install the compiled application (recommended for regular users)
 
-The corrected Apple Silicon download is **`X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip`** (SHA-256: `f8770a984c1cd55f08b2b18ca2064c54838b81b99440c5d2303e47e4139197b0`). Get it from the repository's [GitHub Releases](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases) **after the maintainer uploads the release asset**. This is a **compiled application**, not an installer or source archive. **You do not need Terminal, Rust, Cargo, Swift, or Xcode to compile it.**
+The corrected Apple Silicon download is **`X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip`** (SHA-256: `f8770a984c1cd55f08b2b18ca2064c54838b81b99440c5d2303e47e4139197b0`). **Confirmed uploaded to the [v2.1 RC2 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.1-rc):** [download the compiled ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip). Its published GitHub SHA-256 digest matches the checksum shown here. This is a **compiled application**, not an installer or source archive. **You do not need Terminal, Rust, Cargo, Swift, or Xcode to compile it.**
 
 **macOS compatibility:** The previous compiled RC2 ZIP required macOS 27.2 by mistake. The replacement ZIP contains ARM64 executables declaring a **minimum macOS version of 13.0** and was launched successfully on **macOS 26.7.3**. This does not guarantee operation on every system. **Do not use the previous incompatible compiled ZIP.**
 
@@ -40,12 +40,12 @@ The corrected Apple Silicon download is **`X1_v2.1_RC2_Compiled_macOS26_Compatib
 
 ## v2.1 RC2 — build from source (developer option)
 
-**Latest owner-tested source filename:** `X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip`  
+**Older source ZIP (not the macOS 26 deployment-fixed build):** `X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip`  
 **SHA-256:** `03abc5c807a52de5171531292d3883b999131f79b338190e2ffa8dae11fb3288`
 
-**Source build compatibility note:** The previously published `...Time_Display_Menu_BUILD_FIX.zip` may rebuild Swift helpers with a newer minimum macOS version. For builds intended to run on macOS 26, use the separately prepared **`X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip`** source archive instead, if it is attached to GitHub Releases. Its build script explicitly targets macOS 13 and checks every bundled executable. The copy-paste command below is retained only for the older source archive; it is **not the recommended route for macOS 26**. Regular users should install the corrected compiled ZIP above.
+**Source build compatibility note (verified against GitHub assets December 9, 2026):** The previously published `...Time_Display_Menu_BUILD_FIX.zip` may rebuild Swift helpers with a newer minimum macOS version. For builds intended to run on macOS 26, use the separately prepared **`X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip`** source archive instead, if it is attached to GitHub Releases. Its build script explicitly targets macOS 13 and checks every bundled executable. The copy-paste command below is retained only for the older source archive; it is **not the recommended route for macOS 26**. Regular users should install the corrected compiled ZIP above.
 
-This is a **source ZIP**, not a precompiled installer or a notarized macOS application. Download that exact ZIP from the repository's [Releases page](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases) **if it appears as an attached asset**. The older `...Time_Display_Menu_Source.zip` is known to fail during build patching; choose `...BUILD_FIX.zip`. An asset only becomes available when the maintainer uploads it; the documentation alone does not publish the ZIP.
+This is a **source ZIP**, not a precompiled installer or a notarized macOS application. This ZIP is currently attached to the **[v2.0 Release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip)**, not the v2.1 RC2 Release. It is for developers, not a complete macOS 26-compatible rebuild; the corrected deployment-target source ZIP is still awaiting upload. The older `...Time_Display_Menu_Source.zip` is known to fail during build patching; choose `...BUILD_FIX.zip`. An asset only becomes available when the maintainer uploads it; the documentation alone does not publish the ZIP.
 
 **Requirements:** Apple Silicon Mac, djay Pro 6, a connected X1 MK3, Terminal, and installed macOS developer/command-line tooling with Rust/Cargo and Swift. The build script uses pinned components and may require network access for dependencies. Grant Accessibility permission to the app/required helpers when prompted. Configure djay OSC output to `127.0.0.1:10000`. Quit other bridge instances before building or running.
 
@@ -70,18 +70,18 @@ bash BUILD_V21_DEV.command
 
 ---
 
-## Published release (December 3, 2026)
+## Previous release: v2.0 (December 3, 2026)
 
-The [v2.0 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0) is publicly available. Two files are attached:
+The [v2.0 release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.0) is publicly available. The actual assets currently attached are:
 
 | Release asset | What it is for |
 | --- | --- |
 | [X1_v2.0_Binary_With_Notices_REVIEW.zip](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Binary_With_Notices_REVIEW.zip) | Compiled v2.0 application for installation |
-| [X1_v2.0_Source_With_Notices_REVIEW.zip](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Source_With_Notices_REVIEW.zip) | Source review archive; starting point for developer inspection and rebuild |
+| [X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip) | **v2.1 RC2 source build** (attached to v2.0 Release in error); not the corrected macOS 26 deployment-target source |
 
-The **REVIEW** filenames and unresolved checks are retained. Publishing an archive does not mean it has been independently rebuilt on a fresh Mac or fully cleared for dependency-license distribution.
+The earlier v2.0 source archive is **not currently an attached asset**. Do not infer the v2.1 source ZIP under the v2.0 release is v2.0 source. The **REVIEW** filenames and unresolved checks are retained. Publishing an archive does not mean it has been independently rebuilt on a fresh Mac or fully cleared for dependency-license distribution.
 
-**Important distinction:** The repository's `main` Git tree currently contains documentation and licensing, not the full Rust/Swift v2.0 source tree. The source ZIP is available **separately under GitHub Releases**. That is why browsing `main` can make source code appear missing even though a downloadable source attachment exists.
+**Important distinction:** The repository's `main` Git tree currently contains documentation and licensing, not the full Rust/Swift v2.0 source tree. The full source archives are distributed **separately as Release assets**, but the current filenames and release placement are mixed. That is why browsing `main` can make source code appear missing even though a downloadable source attachment exists.
 
 ## Install the published binary
 
@@ -96,9 +96,9 @@ The **REVIEW** filenames and unresolved checks are retained. Publishing an archi
 
 ## Development and rebuilding
 
-Use the [published v2.0 source ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Source_With_Notices_REVIEW.zip) as the next archive to **inspect** for the complete Rust/Swift source, Cargo project, build scripts, dependencies and notices. The existence of this ZIP is verified; this documentation update does **not** independently confirm every file inside it or prove a reproducible clean build.
+The older original v2.0 source ZIP is **not attached** to the currently published GitHub releases. For v2.1 development, the newer [RC2 source build](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip) can be inspected, but it predates the macOS 26 deployment-target fix. To reproduce the current compiled application on macOS 26, the maintainer should upload the separate `X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip` source archive.
 
-The experimental startup-selected 2-/4-deck bridge lives in [draft PR #3](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/pull/3). It is **not** included in the published v2.0 binary. See [architecture](V2_ARCHITECTURE.md) and [release checklist](V2_RELEASE_CHECKLIST.md).
+The [draft PR #3](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/pull/3) contains historical design work and is **not** the source of the latest compiled v2.1 RC2 app. See [architecture](V2_ARCHITECTURE.md) and [release checklist](V2_RELEASE_CHECKLIST.md).
 
 ## Logs and local data
 
