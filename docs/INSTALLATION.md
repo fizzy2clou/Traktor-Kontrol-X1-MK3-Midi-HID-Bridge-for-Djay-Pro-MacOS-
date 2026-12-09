@@ -1,4 +1,34 @@
-# Installation and source downloads — v2.0
+# Installation and source downloads — v2.1 RC2 / v2.0
+
+## v2.1 RC2 — build from the source release ZIP (December 2026)
+
+**Latest owner-tested source filename:** `X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip`  
+**SHA-256:** `03abc5c807a52de5171531292d3883b999131f79b338190e2ffa8dae11fb3288`
+
+This is a **source ZIP**, not a precompiled installer or a notarized macOS application. Download that exact ZIP from the repository's [Releases page](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases) **if it appears as an attached asset**. The older `...Time_Display_Menu_Source.zip` is known to fail during build patching; choose `...BUILD_FIX.zip`. An asset only becomes available when the maintainer uploads it; the documentation alone does not publish the ZIP.
+
+**Requirements:** Apple Silicon Mac, djay Pro 6, a connected X1 MK3, Terminal, and installed macOS developer/command-line tooling with Rust/Cargo and Swift. The build script uses pinned components and may require network access for dependencies. Grant Accessibility permission to the app/required helpers when prompted. Configure djay OSC output to `127.0.0.1:10000`. Quit other bridge instances before building or running.
+
+1. Put the downloaded ZIP in `~/Downloads`. Open **Terminal**. Both the default Zsh and older Bash shells work. A prompt such as `bash-3.2$` is **normal**; it means Terminal is awaiting a command, not that installation has failed.
+2. Paste the **entire** block below, then press Return. If the script says **“Press Return to build in a temporary directory (Control-C cancels)”**, press Return again to start compiling.
+
+```bash
+cd ~/Downloads && \
+unzip -oq X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip -d X1_v2.1_RC2_GitHub_Install && \
+cd X1_v2.1_RC2_GitHub_Install/X1_v2.0_Source_Candidate/X1_v2.0_Integrated_Headless_Kit && \
+bash BUILD_V21_DEV.command
+```
+
+3. The build produces a separate **`X1 djay Bridge v2.1 DEV.app`** in a new temporary build/output folder in Downloads; follow the successful script output for the exact path. The `DEV` name is intentional. This source build is ad-hoc signed rather than Apple-notarized. Use standard macOS **Open** / Privacy & Security controls if prompted; do not disable Gatekeeper or SIP globally.
+4. On each launch choose **2 Decks** or **4 Decks**. Four-deck mode shows default OLED assignments and presents **Keep / Swap / Cancel**. With one X1, Swap selects Decks **3/4**. With two, Swap exchanges the **1/2** and **3/4** controllers.
+5. Use the included MIDI mapping/profile with the corresponding CoreMIDI virtual endpoints if djay does not auto-select it. In the menu, **Show remaining track time** toggles the OLEDs between remaining and elapsed time while running; the choice is remembered.
+6. Optional **System One waveforms** are available in **2-deck mode only**. Connecting them may unload djay decks or change audio routing: connect **before** loading music and verify audio routing. Do not reconnect during a performance.
+
+**Testing status:** The maintainer verified the one-controller modes. **Two physical X1s simultaneously have not been hardware-verified**. Anyone testing two controllers should use a noncritical setup and report the exact failure, macOS/djay versions, OLED assignments, MIDI endpoints and sanitized logs in GitHub Issues.
+
+**If the build fails:** Read the **first** error or `anchor count` message rather than treating the `bash-3.2$` prompt as an error. Use the BUILD_FIX archive, not the earlier broken time-menu ZIP. Share terminal output starting at that first failure, with personal paths removed.
+
+---
 
 ## Published release (December 3, 2026)
 
