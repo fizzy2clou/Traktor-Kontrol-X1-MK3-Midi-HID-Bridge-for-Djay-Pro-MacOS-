@@ -4,13 +4,15 @@
 
 This update resolves an issue reported by a community tester where menu-bar settings such as **Blink warning: 20 seconds…** could leave the app greyed out and apparently frozen. An Activity Monitor sample showed the Swift app in `BridgeApp.editThreshold()` → `NSAlert.runModal()`. The latest source build uses a foreground-aware alert handler so dialogs appear in front and return to menu-bar mode when dismissed. The owner has compiled and tested the fix successfully.
 
-## Release files prepared for upload (not yet on GitHub)
+## Published release files (GitHub-verified)
 
-**Compiled application:** `X1_v2.1_Compiled_Apple_Silicon_macOS26_Menu_Fix_With_Mappings_REVIEW.zip`  
+**[Download compiled application](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_Compiled_Apple_Silicon_macOS26_Menu_Fix_With_Mappings_REVIEW.zip):** `X1_v2.1_Compiled_Apple_Silicon_macOS26_Menu_Fix_With_Mappings_REVIEW.zip`  
 SHA-256: `9a59af68242454134a1e2c8f4a56ef37dea9d23a85f7d6fcf4009e579d3df81f`
 
-**Source build kit:** `X1_v2.1_Source_macOS26_Menu_Fix_With_Mappings.zip`  
+**[Download source build kit](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_Source_macOS26_Menu_Fix_With_Mappings.zip):** `X1_v2.1_Source_macOS26_Menu_Fix_With_Mappings.zip`  
 SHA-256: `edff87d97cc0a0adc7fd9c9902f2e2b1ccb01f4b306e9e240a87ecb426e16df8`
+
+Both ZIPs are **attached to the existing [v2.1-rc GitHub prerelease](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.1-rc)**, and both SHA-256 checksums above match GitHub's uploaded-asset digests. The GitHub tag and release title may still say RC2; the ZIPs and app internal version are v2.1.
 
 The compiled ZIP contains the **unchanged owner-tested signed application** (`X1 djay Bridge v2.1 DEV.app`), the two-bank MIDI mapping, two separate four-deck mappings, and collected notices. The source ZIP contains the updated menu-dialog and deployment-target build kit and both extra deck-pair mappings. The source kit has been structurally validated but has not been clean-compiled in this environment.
 
@@ -47,4 +49,4 @@ The 10 bundled Mach-O executables are Apple Silicon ARM64 and declare minimum ma
 - Collected third-party notices are provided for review; complete redistribution-license auditing is still outstanding.
 - This is an unofficial, non-commercial project, not affiliated with Native Instruments or Algoriddim, and is provided as-is without warranty.
 
-**Publication:** When the maintainer uploads the two v2.1 ZIPs, verify their GitHub asset SHA-256 digests before updating direct download links. The previous `v2.1-rc` release currently continues to hold the older RC2 ZIPs.
+**Publication status:** Both current v2.1 ZIPs have been uploaded and checksum-verified. The GitHub `v2.1-rc` prerelease title and description may still need manual editing to describe the menu fix, both current ZIPs and their verified checksums. The old RC2 ZIPs have been replaced on this release. The earlier December 7 RC2 source ZIP remains misplaced on the separate v2.0 release.
