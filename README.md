@@ -45,7 +45,7 @@ The verified local v2.0 app is **ad-hoc signed, not Apple Developer ID notarized
 
 ## Setup and development
 
-- [Installation and v2.0 distribution status](docs/INSTALLATION.md)
+- [Install / build v2.1 RC2 (Bash or Zsh), plus v2.0 downloads](docs/INSTALLATION.md)
 - [v2.0 architecture and source/editing guide](docs/V2_ARCHITECTURE.md)
 - [Security, privacy, and license review](docs/PUBLISHING_SAFETY.md)
 - [Public release checklist](docs/V2_RELEASE_CHECKLIST.md)
