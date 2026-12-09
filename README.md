@@ -15,18 +15,20 @@ A community-built macOS HID-to-MIDI bridge connecting the **Native Instruments T
 
 ## Download v2.1 RC2
 
-**Recommended for users:** [Download the updated compiled Apple Silicon macOS app](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip) — `X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip`
+**Compiled app replacement in progress:** The maintainer has identified that the most recently uploaded compiled ZIP is the **wrong package**. Do not use the currently listed compiled asset as the definitive RC2 distribution until it is replaced.
 
-- SHA-256: `828c0bc91bb017544b59a55f8c68a78a9bc6a1a9eabd459d7cfa39a598d87f5b` (**verified against the newly uploaded GitHub Release asset metadata on December 9, 2026**).
-- Ready-to-run `X1 djay Bridge v2.1 DEV.app` and updated separate MIDI mappings for **Decks 1/2** and **Decks 3/4**; **no Rust, Cargo, Swift or source compilation required**.
-- Apple Silicon ARM64. All bundled executables declare a minimum of macOS **13.0**; the owner confirmed successful launch on macOS **26.7.3** after fixing the earlier erroneous 27.2 deployment requirement. Ad-hoc signed, **not notarized**; third-party notice review remains incomplete.
-- Each launch offers **2 Decks** (full original operation and optional System One waveforms) or **4 Decks** (one or two X1s and Keep / Swap / Cancel OLED deck assignment). With one X1, Swap selects 3/4. Four-deck live AX BPM covers Decks 1–4 with OSC fallback; direct AX loop initialization, time/progress, MIDI and LED/OLED feedback are retained.
-- Menu option **Show remaining track time** switches remaining/elapsed clock displays live in both modes, with preference saved.
-- **One-X1 setups are hardware-tested; two-X1 simultaneous operation is experimental and not physically verified.** Do not rely on experimental configurations during a live set.
+**Intended replacement file:** `X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip` — SHA-256 `b2b93661cddcdbe5660ad975c685bfbe1618bfb08bef488cf9626a44b748826a` (verified against the locally supplied ZIP; **not yet verified as a GitHub Release asset**).
 
-**MIDI mapping setup:** Use the mapping matching the selected deck pair/virtual MIDI endpoint, particularly for Decks 3/4. Avoid reusing an old MK1 or 2-deck-only profile for four-deck operation. The precise mapping filenames in the newly uploaded compiled ZIP have not been independently verified.
+The intended ZIP includes `X1 djay Bridge v2.1 DEV.app` and these confirmed mapping files:
+- `X1 MK3 Bridge Two Banks.djayMidiMapping`
+- `X1_MK3_Bridge_Decks_1-2.djayMidiMapping`
+- `X1_MK3_Bridge_Decks_3-4.djayMidiMapping`
 
-See [compiled installation instructions](docs/INSTALLATION.md) and [community verification/release notes](docs/V21_RC2_COMMUNITY_RELEASE.md).
+Once uploaded, get it from the [v2.1 RC2 release page](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.1-rc) and confirm the downloaded checksum matches the value above. It is a compiled Apple Silicon app, not a source build. The user-tested macOS 26 deployment-target fix remains part of this RC2 release family; the newly supplied ZIP has not yet been independently launched on another Mac.
+
+The bridge offers 2 Decks and 4 Decks at startup. In 4-deck mode, Keep/Swap assigns one X1 to 1/2 or 3/4; two-device operation remains physically unverified. Other features include independent MIDI/OLED/LED feedback, live AX BPM for decks 1–4, loop initialization, and the live remaining/elapsed track-time menu toggle. Optional System One waveforms are limited to 2-deck mode.
+
+See [installation and mapping instructions](docs/INSTALLATION.md) and [RC2 community release details](docs/V21_RC2_COMMUNITY_RELEASE.md).
 
 **For developers:** [Download the current macOS 26 deployment-target-fixed source ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip), SHA-256 `20cab607215088ab055354a46c995d8cfe0f681b5e250a3b7fbbd6ae15f9b9fb`. The older December 7 time-menu source ZIP is still attached to the v2.0 Release by mistake and should not be used for macOS 26 rebuilds.
 The [v2.0 compiled binary](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.0_Binary_With_Notices_REVIEW.zip) remains available. GitHub's v2.0 Release no longer contains the earlier `X1_v2.0_Source_With_Notices_REVIEW.zip` attachment, so older direct references to that file are obsolete.
