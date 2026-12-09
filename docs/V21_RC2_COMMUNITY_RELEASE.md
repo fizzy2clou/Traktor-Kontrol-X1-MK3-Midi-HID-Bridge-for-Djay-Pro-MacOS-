@@ -4,6 +4,14 @@
 
 This is a **source package**, not a prebuilt, signed or notarized app. The download must contain the Rust/Cargo project, vendored Encdr, Swift menu-bar sources, mapping files, required build scripts and complete third-party notices. Follow the source archive's `GITHUB_RELEASE_NOTES_V21_RC2.md` and its build instructions. Run `bash BUILD_V21_DEV.command` from the `X1_v2.0_Source_Candidate/X1_v2.0_Integrated_Headless_Kit` directory; a separate app is built into Downloads.
 
+## Compiled application download (recommended; pending GitHub asset upload)
+
+Prepared filename: **`X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip`**  
+SHA-256: **`f746fb9279d7ce91f2f82b761a611d4dbe9c68afaf5522465db41e3b34852d64`**  
+Contents: compiled Apple Silicon `X1 djay Bridge v2.1 DEV.app`, matching djay MIDI mapping, collected licenses/notices, and `README_INSTALL_COMPILED.txt`.
+
+Use the [installation guide](INSTALLATION.md) to install and open the app. **No Rust/Swift build is needed.** The compiled package is **not notarized**, and the included third-party notice inventory is expressly marked incomplete. The project's source ZIP remains the corresponding developer/debugging distribution. **This documentation update does not upload a release asset**; the GitHub maintainer must attach the compiled ZIP to the Release separately before claiming a working download.
+
 ## Live BPM and OLED time display (latest RC2 update)
 
 - **Four-deck mode:** live Accessibility BPM monitor covers **Decks 1–4**, with OSC BPM retained as a fallback. The original two-deck AX BPM monitor is unchanged.
@@ -38,6 +46,6 @@ The project is unofficial and not affiliated with Native Instruments or Algoridd
 ## Publication checklist
 
 1. GitHub repository owner creates a **pre-release** tagged `v2.1-rc2` at the intended source commit and explicitly marks **pre-release**.
-2. Upload **`X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip`** as the GitHub Release asset (and remove the superseded RC2 source ZIP if replacing it). Verify SHA-256 `03abc5c807a52de5171531292d3883b999131f79b338190e2ffa8dae11fb3288`.
+2. Upload **both** the compiled app asset `X1_v2.1_RC2_Compiled_Apple_Silicon_With_Notices_REVIEW.zip` (SHA-256 `f746fb9279d7ce91f2f82b761a611d4dbe9c68afaf5522465db41e3b34852d64`) and the matching source asset `X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip` (SHA-256 `03abc5c807a52de5171531292d3883b999131f79b338190e2ffa8dae11fb3288`). Do not remove the source ZIP; it supports community debugging and redistribution audit.
 3. Update the GitHub Release description to mention **four-deck AX BPM** and **Show remaining track time** (works in 2-/4-deck mode). Confirm the actual asset download and checksum before linking it from the repository README.
 4. Keep v2.0 release assets available for rollback. Never claim a prebuilt app or a fully validated two-controller rig.
