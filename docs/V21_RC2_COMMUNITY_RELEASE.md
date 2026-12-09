@@ -1,10 +1,12 @@
 # v2.1 RC2 — community test release (verified December 9, 2026)
 
+> **Superseded for the next distribution:** A new **v2.1** menu-dialog foreground-fix build, with all three X1 MK3 MIDI mappings, has been packaged and owner-tested but is awaiting GitHub Release upload. See [v2.1 menu-dialog fix release notes](V21_MENU_DIALOG_FIX_RELEASE.md) and [current installation guidance](INSTALLATION.md). The older RC2 asset and checksum details below document the previous release, not the newest prepared package.
+
 **Release:** [v2.1 RC2 prerelease](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/tag/v2.1-rc). The owner verified operation with **one X1 MK3**, including 2-deck mode, either four-deck assignment, Keep/Swap, loop startup, and MIDI/LED/OLED state. **Simultaneous use of two physical X1 controllers remains untested.**
 
-## Compiled app — corrected ZIP pending GitHub replacement
+## Previous RC2 compiled app (historical)
 
-**Status:** The latest currently attached compiled ZIP is the **wrong upload**. The intended replacement ZIP has been provided locally and verified, but it is **not yet confirmed as an attached GitHub Release asset**.
+**Status:** The correctly replaced RC2 compiled ZIP was verified against GitHub asset metadata; the new v2.1 menu-dialog-fix packages are documented separately and are not yet uploaded.
 
 - **Intended filename:** `X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip`
 - **SHA-256 of supplied ZIP:** `b2b93661cddcdbe5660ad975c685bfbe1618bfb08bef488cf9626a44b748826a`
@@ -14,7 +16,7 @@
   - `X1_MK3_Bridge_Decks_1-2.djayMidiMapping`
   - `X1_MK3_Bridge_Decks_3-4.djayMidiMapping`
 
-The compiled bundle is intended for Apple Silicon, uses an ad-hoc signature, and is not notarized. The owner successfully launched the deployment-target-corrected build on macOS 26.7.3; this newly supplied archive has not been independently launched on another Mac. The project is not guaranteed for every Mac configuration; two X1s simultaneously remain unverified.
+The RC2 compiled bundle is intended for Apple Silicon, uses an ad-hoc signature, and is not notarized. The owner successfully launched the deployment-target-corrected build on macOS 26.7.3; this newly supplied archive has not been independently launched on another Mac. The project is not guaranteed for every Mac configuration; two X1s simultaneously remain unverified.
 
 **Installation:** Once the corrected ZIP is uploaded, use the exact mapping associated with the chosen deck pair and virtual MIDI endpoint. See [installation instructions](INSTALLATION.md). Until the GitHub checksum matches the intended archive, the compiled asset should not be advertised as the corrected download.
 
