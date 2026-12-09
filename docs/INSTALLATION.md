@@ -40,35 +40,20 @@ The corrected Apple Silicon download is **`X1_v2.1_RC2_Compiled_Apple_Silicon_Wi
 
 ---
 
-## v2.1 RC2 — build from source (developer option)
+## v2.1 RC2 — build from current source (developers)
 
-**Older source ZIP (not the macOS 26 deployment-fixed build):** `X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip`  
-**SHA-256:** `03abc5c807a52de5171531292d3883b999131f79b338190e2ffa8dae11fb3288`
+The current source archive is [`X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip`](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip) (GitHub SHA-256 `20cab607215088ab055354a46c995d8cfe0f681b5e250a3b7fbbd6ae15f9b9fb`). It contains the macOS deployment-target correction, Rust/Swift sources and build tools. On Apple Silicon macOS, developers need the necessary Rust/Cargo, Swift and command-line tools. Internet access may be needed for dependencies.
 
-**Source build compatibility note (verified against GitHub assets December 9, 2026):** The previously published `...Time_Display_Menu_BUILD_FIX.zip` may rebuild Swift helpers with a newer minimum macOS version. For builds intended to run on macOS 26, use the separately prepared **`X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip`** source archive instead, if it is attached to GitHub Releases. Its build script explicitly targets macOS 13 and checks every bundled executable. The copy-paste command below is retained only for the older source archive; it is **not the recommended route for macOS 26**. Regular users should install the corrected compiled ZIP above.
-
-This is a **source ZIP**, not a precompiled installer or a notarized macOS application. This ZIP is currently attached to the **[v2.0 Release](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip)**, not the v2.1 RC2 Release. It is for developers, not a complete macOS 26-compatible rebuild; the corrected deployment-target source ZIP is still awaiting upload. The older `...Time_Display_Menu_Source.zip` is known to fail during build patching; choose `...BUILD_FIX.zip`. An asset only becomes available when the maintainer uploads it; the documentation alone does not publish the ZIP.
-
-**Requirements:** Apple Silicon Mac, djay Pro 6, a connected X1 MK3, Terminal, and installed macOS developer/command-line tooling with Rust/Cargo and Swift. The build script uses pinned components and may require network access for dependencies. Grant Accessibility permission to the app/required helpers when prompted. Configure djay OSC output to `127.0.0.1:10000`. Quit other bridge instances before building or running.
-
-1. Put the downloaded ZIP in `~/Downloads`. Open **Terminal**. Both the default Zsh and older Bash shells work. A prompt such as `bash-3.2$` is **normal**; it means Terminal is awaiting a command, not that installation has failed.
-2. Paste the **entire** block below, then press Return. If the script says **“Press Return to build in a temporary directory (Control-C cancels)”**, press Return again to start compiling.
+Download that source ZIP into `~/Downloads`, then paste this **single** Terminal command block. The script may prompt for Return before starting compilation.
 
 ```bash
 cd ~/Downloads && \
-unzip -oq X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip -d X1_v2.1_RC2_GitHub_Install && \
-cd X1_v2.1_RC2_GitHub_Install/X1_v2.0_Source_Candidate/X1_v2.0_Integrated_Headless_Kit && \
+unzip -oq X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip -d X1_v2.1_RC2_Source_Build_Current && \
+cd X1_v2.1_RC2_Source_Build_Current/X1_v2.0_Source_Candidate/X1_v2.0_Integrated_Headless_Kit && \
 bash BUILD_V21_DEV.command
 ```
 
-3. The build produces a separate **`X1 djay Bridge v2.1 DEV.app`** in a new temporary build/output folder in Downloads; follow the successful script output for the exact path. The `DEV` name is intentional. This source build is ad-hoc signed rather than Apple-notarized. Use standard macOS **Open** / Privacy & Security controls if prompted; do not disable Gatekeeper or SIP globally.
-4. On each launch choose **2 Decks** or **4 Decks**. Four-deck mode shows default OLED assignments and presents **Keep / Swap / Cancel**. With one X1, Swap selects Decks **3/4**. With two, Swap exchanges the **1/2** and **3/4** controllers.
-5. Use the included MIDI mapping/profile with the corresponding CoreMIDI virtual endpoints if djay does not auto-select it. In the menu, **Show remaining track time** toggles the OLEDs between remaining and elapsed time while running; the choice is remembered.
-6. Optional **System One waveforms** are available in **2-deck mode only**. Connecting them may unload djay decks or change audio routing: connect **before** loading music and verify audio routing. Do not reconnect during a performance.
-
-**Testing status:** The maintainer verified the one-controller modes. **Two physical X1s simultaneously have not been hardware-verified**. Anyone testing two controllers should use a noncritical setup and report the exact failure, macOS/djay versions, OLED assignments, MIDI endpoints and sanitized logs in GitHub Issues.
-
-**If the build fails:** Read the **first** error or `anchor count` message rather than treating the `bash-3.2$` prompt as an error. Use the BUILD_FIX archive, not the earlier broken time-menu ZIP. Share terminal output starting at that first failure, with personal paths removed.
+The earlier [December 7 RC2 source ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip) is attached to the **v2.0 release** in error and predates the deployment-target fix. Do not use it to produce a macOS 26-compatible app. A shell prompt such as `bash-3.2$` by itself is not a build error.
 
 ---
 
