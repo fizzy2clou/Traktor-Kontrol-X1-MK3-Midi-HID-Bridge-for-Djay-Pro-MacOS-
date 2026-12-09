@@ -1,14 +1,14 @@
-# Installation and source downloads — v2.1 RC2 / v2.0
+# Installation and source downloads — v2.1 current / v2.0 historical
 
-## v2.1 — menu-dialog fix + three MIDI mappings (prepared for upload)
+## v2.1 — current compiled app: menu-dialog fix + three MIDI mappings
 
-**New compiled ZIP:** `X1_v2.1_Compiled_Apple_Silicon_macOS26_Menu_Fix_With_Mappings_REVIEW.zip`  
+**[Download compiled app](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_Compiled_Apple_Silicon_macOS26_Menu_Fix_With_Mappings_REVIEW.zip):** `X1_v2.1_Compiled_Apple_Silicon_macOS26_Menu_Fix_With_Mappings_REVIEW.zip`  
 SHA-256: `9a59af68242454134a1e2c8f4a56ef37dea9d23a85f7d6fcf4009e579d3df81f`
 
-**New source ZIP:** `X1_v2.1_Source_macOS26_Menu_Fix_With_Mappings.zip`  
+**[Download source ZIP](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_Source_macOS26_Menu_Fix_With_Mappings.zip):** `X1_v2.1_Source_macOS26_Menu_Fix_With_Mappings.zip`  
 SHA-256: `edff87d97cc0a0adc7fd9c9902f2e2b1ccb01f4b306e9e240a87ecb426e16df8`
 
-Both files are **prepared for the next v2.1 GitHub upload**. Do not claim these filenames are already downloadable on GitHub until their Release asset names and digests have been checked. See [release notes](V21_MENU_DIALOG_FIX_RELEASE.md).
+**Both files are uploaded to the existing `v2.1-rc` GitHub prerelease, and their SHA-256 values have been verified against GitHub's asset records.** The GitHub tag may still say RC2 even though these are the updated v2.1 packages. See [release notes](V21_MENU_DIALOG_FIX_RELEASE.md).
 
 **Compiled application — recommended:**
 
@@ -28,11 +28,11 @@ The owner tested the new dialog fix. Use two-controller mode only for noncritica
 
 ---
 
-### Previous v2.1 RC2 release instructions (archive reference)
+### Previous v2.1 RC2 instructions (historical, superseded)
 
 ## v2.1 RC2 — install the compiled app
 
-**Historical note:** The previous RC2 compiled package was replaced and its checksum verified on GitHub. Prefer the new v2.1 menu-dialog-fix package above once uploaded; RC2 instructions below remain as a reference.
+**Historical note:** The previous RC2 compiled package was replaced and its checksum verified on GitHub. Use the new v2.1 menu-dialog-fix package above, which is now uploaded; RC2 instructions below remain only as a historical reference.
 
 **Intended compiled ZIP:** `X1_v2.1_RC2_Compiled_macOS26_Compatible_With_Notices_REVIEW.zip`  
 **SHA-256 of the provided ZIP:** `b2b93661cddcdbe5660ad975c685bfbe1618bfb08bef488cf9626a44b748826a` (previous RC2 asset; see GitHub Releases).
@@ -59,11 +59,11 @@ For the previous RC2 compiled ZIP, installation was as follows:
 
 ---
 
-## v2.1 RC2 — build from current source (developers)
+## Historical RC2 source build (superseded)
 
-The current source archive is [`X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip`](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip) (GitHub SHA-256 `20cab607215088ab055354a46c995d8cfe0f681b5e250a3b7fbbd6ae15f9b9fb`). It contains the macOS deployment-target correction, Rust/Swift sources and build tools. On Apple Silicon macOS, developers need the necessary Rust/Cargo, Swift and command-line tools. Internet access may be needed for dependencies.
+The previous RC2 source archive is [`X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip`](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip) (GitHub SHA-256 `20cab607215088ab055354a46c995d8cfe0f681b5e250a3b7fbbd6ae15f9b9fb`). It contains the macOS deployment-target correction, Rust/Swift sources and build tools. On Apple Silicon macOS, developers need the necessary Rust/Cargo, Swift and command-line tools. Internet access may be needed for dependencies.
 
-Download that source ZIP into `~/Downloads`, then paste this **single** Terminal command block. The script may prompt for Return before starting compilation.
+For the **current v2.1 menu-dialog fix**, use the new source ZIP linked at the top of this page instead. The following command is preserved only for reproducing the older RC2 build:  The script may prompt for Return before starting compilation.
 
 ```bash
 cd ~/Downloads && \
