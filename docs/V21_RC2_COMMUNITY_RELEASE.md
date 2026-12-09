@@ -14,14 +14,11 @@
 
 **Four-deck MIDI mapping setup:** Import the profile for Decks 1/2 against the 1/2 CoreMIDI virtual endpoint, and the Decks 3/4 profile against the 3/4 endpoint. One X1 can be assigned to either pair via Keep/Swap; two X1s running together are still unverified. Do not assume a legacy MK1 or older single 2-deck mapping is interchangeable.\n\nSee [installation instructions](INSTALLATION.md) for Finder installation, macOS security prompts, Accessibility authorization and djay OSC setup.
 
-## Source packages — current placement and compatibility
+## Current source and older misplaced archive
 
-GitHub currently has **two different RC2 source archives**:
+**Current developer source:** [`X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip`](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip) — SHA-256 `20cab607215088ab055354a46c995d8cfe0f681b5e250a3b7fbbd6ae15f9b9fb`, **uploaded to v2.1 RC2**. Includes the macOS 13 deployment target and bundled executable validation.
 
-- [Older December 4 RC2 source](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.1-rc/X1_v2.1_RC2_Public_Source_With_Notices.zip), SHA-256 `230d22da72246a2c3f2998d94b5343486f2514f552deffeb8c92014d16f55ac8`, attached to **v2.1 RC2**. This predates the newer AX BPM/time menu changes.
-- [December 7 RC2 AX BPM/time-menu source](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip), SHA-256 `03abc5c807a52de5171531292d3883b999131f79b338190e2ffa8dae11fb3288`, currently attached to the **v2.0 release** by mistake. This predates the macOS 26 deployment target correction.
-
-**Neither currently uploaded source archive reproduces the corrected compiled macOS 26 build as-is.** The separately prepared `X1_v2.1_RC2_macOS26_Deployment_Target_Build_Fix.zip` has **not been attached** to GitHub releases. If distributing source to enable reproducible builds, upload that fixed archive to the v2.1 RC2 prerelease and consider relocating the incorrectly placed older source assets. Do not describe the old v2.0 Release source download as original v2.0 source.
+**Older misplaced asset:** [`X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip`](https://github.com/fizzy2clou/Traktor-Kontrol-X1-MK3-Midi-HID-Bridge-for-Djay-Pro-MacOS-/releases/download/v2.0/X1_v2.1_RC2_AX_BPM_Time_Display_Menu_BUILD_FIX.zip) is a December 7 RC2 source archive attached to the v2.0 Release. It predates the deployment-target fix, so avoid it for macOS 26 builds. The original December 4 RC2 source archive has been removed from the v2.1 RC2 Release.
 
 ## Live BPM and OLED time display (latest RC2 update)
 
